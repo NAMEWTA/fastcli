@@ -5,7 +5,7 @@
 ## 基线前置条件
 
 - 在 `http://127.0.0.1:4173` 启动笔记应用，使用可丢弃数据目录。
-- 为实例设置独立可丢弃的 `NOTES_DATA_DIR`，使并行运行不共享状态。另把 `RUN_DIR` 设为目标项目根 `temp/dev/` 下本轮目录的绝对路径，按需创建，用于证据而非实例数据。
+- 为实例设置独立可丢弃的 `NOTES_DATA_DIR`，使并行运行不共享状态。另把 `RUN_DIR` 设为目标项目根 `temp/skills-hub/dev/` 下本轮目录的绝对路径，按需创建，用于证据而非实例数据。
 - 创建标题为 `Quarterly plan` 和 `Grocery list` 的种子笔记。
 - 把 `control-notes` 和 `notes` CLI 放到 `PATH`。
 - 运行 `control-notes doctor`，要求预期地址、数据目录和构建版本。

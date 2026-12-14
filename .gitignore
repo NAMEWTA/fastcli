@@ -1,4 +1,4 @@
-/temp/
+/temp/skills-hub/
 node_modules/
 dist/
 *.log
@@ -7,4 +7,4 @@ coverage/
 **/__pycache__/**
 .worktrees/
 .specforge/
-/.agents/dev/worktree/
+/.agents/skills-hub/ops/**/env.md

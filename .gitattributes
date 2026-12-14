@@ -1,0 +1,6 @@
+# skills-hub 按文件字节核对技能和托管导航，检出时保留上游换行。
+.agents/skills/dev-*/** text=auto eol=lf
+.agents/skills/tools-*/** text=auto eol=lf
+.agents/skills/ops-*/** text=auto eol=lf
+.agents/skills-hub/**/AGENTS.md text eol=lf
+.agents/skills-hub/version.json text eol=lf

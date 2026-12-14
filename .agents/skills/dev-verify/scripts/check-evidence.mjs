@@ -10,7 +10,7 @@ function entries(directory, optional = false) {
   return fs.readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 }
 
-export function checkEvidence(change) {
+export function checkEvidence(change, { required = [], all = false } = {}) {
   const tasks = entries(path.join(change, 'tasks'));
   const reports = entries(path.join(change, 'evidences'), true);
   const expected = new Set();
@@ -28,21 +28,29 @@ export function checkEvidence(change) {
       problems.push(`无完全同名的任务：evidences/${report.name}`);
     } else matched.add(report.name);
   }
-  for (const name of expected) if (!matched.has(name)) problems.push(`缺少报告：evidences/${name}`);
-  return { count: expected.size, problems };
+  for (const name of all ? expected : new Set(required)) {
+    if (!expected.has(name)) problems.push(`无完全同名的任务：tasks/${name}`);
+    else if (!matched.has(name)) problems.push(`缺少报告：evidences/${name}`);
+  }
+  return { count: matched.size, problems };
 }
 
 export function main(args = process.argv.slice(2)) {
-  const usage = '用法：node check-evidence.mjs CHANGE目录';
+  const usage = '用法：node check-evidence.mjs CHANGE目录 [--all | 任务文件名.md ...]';
   if (args.length === 1 && args[0] === '--help') { console.log(usage); return 0; }
-  if (args.length !== 1 || !args[0] || args[0].startsWith('--')) { console.error(usage); return 2; }
+  const [change, ...required] = args;
+  const all = required.length === 1 && required[0] === '--all';
+  if (!change || change.startsWith('--') || (!all && required.some(name => !name || name.startsWith('--')))) {
+    console.error(usage);
+    return 2;
+  }
   try {
-    const { count, problems } = checkEvidence(path.resolve(args[0]));
+    const { count, problems } = checkEvidence(path.resolve(change), { required: all ? [] : required, all });
     if (problems.length) {
       for (const problem of problems) console.error(problem);
       return 1;
     }
-    console.log(`任务与验收报告一一对应：${count} 对。仅检查文件，不代表通过验收。`);
+    console.log(`已核对 ${count} 份同名报告。仅检查文件，不代表通过验收。`);
     return 0;
   } catch (error) {
     console.error(error.message);
@@ -50,4 +58,4 @@ export function main(args = process.argv.slice(2)) {
   }
 }
 
-if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) process.exitCode = main();
+if (process.argv[1] && fs.existsSync(process.argv[1]) && pathToFileURL(fs.realpathSync(process.argv[1])).href === import.meta.url) process.exitCode = main();

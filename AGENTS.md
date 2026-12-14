@@ -6,9 +6,9 @@ fastcli 启动和管理 Claude Code、Codex、Gemini CLI、Grok Build、OpenCode
 
 按当前交付物选用本地技能。跨阶段任务由 [dev-workflow](.agents/skills/dev-workflow/SKILL.md) 协调。单项实施、缺陷排查、审查和真实入口验收分别使用 [dev-build](.agents/skills/dev-build/SKILL.md)、[dev-debug](.agents/skills/dev-debug/SKILL.md)、[dev-review](.agents/skills/dev-review/SKILL.md)、[dev-verify](.agents/skills/dev-verify/SKILL.md)。调整内置工具先读 [add-builtin-tool](.agents/skills/add-builtin-tool/SKILL.md)。
 
-- 接手任务时按需读取[开发资料导航](.agents/dev/AGENTS.md)。活跃任务沿用 `.agents/dev/changes/` 中该任务的已有规格、计划和证据。
-- 涉及 CLI 架构、安装归属、配置兼容或发布取舍时，从[长期知识索引](.agents/dev/notes/index.md) 定位主题，再核对当前源码。收尾使用 [dev-archive](.agents/skills/dev-archive/SKILL.md)。项目知识保存在 `.agents/dev/`，通用方法保存在 `.agents/skills/`。
-- 发布或恢复时读取 [npm 发布手册](.agents/dev/deploy/npm/runbook.md)。需要确认历史决定时，从对应笔记进入原始证据。
+- 从[项目资料入口](.agents/skills-hub/AGENTS.md)按需进入[开发资料](.agents/skills-hub/dev/AGENTS.md)或[通用工具](.agents/skills-hub/tools/AGENTS.md)。活跃任务沿用 `.agents/skills-hub/dev/changes/` 中该任务的已有规格、计划和证据。
+- 涉及 CLI 架构、安装归属、配置兼容或发布取舍时，从[长期知识索引](.agents/skills-hub/dev/notes/index.md) 定位主题，再核对当前源码。收尾使用 [dev-archive](.agents/skills/dev-archive/SKILL.md)。项目知识保存在 `.agents/skills-hub/dev/`，通用方法保存在 `.agents/skills/`。
+- PR 交付使用 [dev-pr](.agents/skills/dev-pr/SKILL.md)。发布或恢复时读取 [npm 发布手册](.agents/skills-hub/dev/deploy/npm/runbook.md)，按需使用 [ops-deploy](.agents/skills/ops-deploy/SKILL.md) 或 [ops-recover](.agents/skills/ops-recover/SKILL.md)。历史决定可从[变更归档](.agents/skills-hub/dev/archive/index.md)追溯。
 
 ## 模块边界
 

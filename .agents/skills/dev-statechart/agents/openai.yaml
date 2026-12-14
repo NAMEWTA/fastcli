@@ -1,4 +1,4 @@
 interface:
-  display_name: "状态图与反例路径"
-  short_description: "运行 TLA+ 与 TLC 检查，以中文状态图展示约束违例、反例和模型边界"
-  default_prompt: "使用 $dev-statechart 检查已有 TLA+ 模型，生成带规则标记和反例轨迹的中文状态图，区分状态不变量与时序属性，并核对代码映射。"
+  display_name: "状态图与定理证明图"
+  short_description: "用 TLC 展示状态和反例，或用 Lean 4 审计定理依赖、公理和未证分支"
+  default_prompt: "使用 $dev-statechart 根据输入运行检查。对 TLA+ 模型生成状态图与反例，对已有 Lean 定理生成中文审计报告、引理图及适用的证明树。"

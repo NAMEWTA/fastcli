@@ -4,23 +4,24 @@
 
 ## 目录与命名
 
-新增项目笔记统一以 `.agents/dev/` 为根，按需要创建以下内容。已有资料按真实位置查阅引用；明确迁移时保留内容、命名与编号，并修复相关链接，不擅自搬迁目标项目文件：
+新增项目笔记统一以 `.agents/skills-hub/dev/` 为根，按需要创建以下内容。已有资料按真实位置查阅引用；明确迁移时保留内容、命名与编号，并修复相关链接，不擅自搬迁目标项目文件：
 
 | 内容 | 路径 | 维护方式 |
 | --- | --- | --- |
-| 当前需求、提案、验证 | `.agents/dev/changes/<YYYY-MM-DD-topic>/` | 随本次需求更新 |
-| 领域用语和别名 | `.agents/dev/notes/glossary.md` | 指向真实实体和所属领域 |
-| 模块背景 | `.agents/dev/notes/context/<topic>.md` | 当前职责、约束和代码入口 |
-| 决策理由 | `.agents/dev/notes/decisions/<YYYY-MM-DD-topic>.md` | 保留真实取舍，更新实现事实 |
-| 错误经验 | `.agents/dev/notes/errors/<topic>.md` | 症状、条件、证据、处理与验证 |
-| 学习导读 | `.agents/dev/notes/learning/<topic>.md` | 串联完整业务路径 |
-| 需求历史 | `.agents/dev/archive/changes/<result>/<type>_<YYYY-MM-DD>-<slug>/` | 按[收尾方法](change-closure.md)保留交付或明确不实施事实，旧历史不自动迁移 |
-| 退役笔记 | `.agents/dev/archive/notes/` | 保留独立历史价值 |
-| 环境记录 | `.agents/dev/deploy/<environment>/` | 运行手册与发布证据分开 |
+| 当前需求、提案、验证 | `.agents/skills-hub/dev/changes/<YYYY-MM-DD-topic>/` | 随本次需求更新 |
+| 领域用语和别名 | `.agents/skills-hub/dev/notes/glossary.md` | 指向真实实体和所属领域 |
+| 子系统契约 | `.agents/skills-hub/dev/notes/subsystems/<subsystem>.md` | 当前职责、行为与验证，按[子系统维护方法](subsystem-reference.md)核实 |
+| 模块背景 | `.agents/skills-hub/dev/notes/context/<topic>.md` | 业务约束与由来，引用当前契约 |
+| 决策理由 | `.agents/skills-hub/dev/notes/decisions/<YYYY-MM-DD-topic>.md` | 保留真实取舍，更新实现事实 |
+| 错误经验 | `.agents/skills-hub/dev/notes/errors/<topic>.md` | 症状、条件、证据、处理与验证 |
+| 学习导读 | `.agents/skills-hub/dev/notes/learning/<topic>.md` | 串联完整业务路径 |
+| 需求历史 | `.agents/skills-hub/dev/archive/changes/<result>/<type>_<YYYY-MM-DD>-<slug>/` | 按[收尾方法](change-closure.md)保留交付或明确不实施事实，旧历史不自动迁移 |
+| 退役笔记 | `.agents/skills-hub/dev/archive/notes/` | 保留独立历史价值 |
+| 环境记录 | ops 环境手册及对应发布 run | 运行手册与发布证据分开 |
 
 知识笔记日期表示首次提出主题的时间，依据真实记录；归档 change 日期沿用原任务的创建日期。不要为已有笔记批量重新命名。跨文档使用项目内相对 Markdown 链接。当前源码位置还应提供可搜索符号，不能只依靠容易漂移的行号。
 
-目录与关键词搜索已经能定位时不建中央目录。内容增长后可增加 `.agents/dev/notes/index.md`，只记录主题、何时读取和链接，不复制正文，不把索引当作事实数据库。根 `AGENTS.md` 保持简短，只存高频约束和读取入口。
+各长期知识目录维护自己的 `AGENTS.md`，按[逐层导航](knowledge.md#agents-与导航)保留任务信号、相对路径和核对对象。无需中央目录。跨类检索有需要时可增加 `.agents/skills-hub/dev/notes/index.md`，只记录主题、何时读取和链接，不复制正文，不把索引当作事实数据库。根 `AGENTS.md` 保持简短，只存高频约束和读取入口。
 
 ## 决策的当前状态
 
@@ -35,11 +36,11 @@
 
 ## 正式 ADR 与其他项目笔记
 
-正式 ADR 通常同时满足难以逆转、缺少背景难理解和真实取舍三项条件。未满足三项、但仍有长期价值的机制或业务约束写入 context，错误与恢复经验写入 errors，术语写入 glossary。不要据此删除有价值知识，也不强制把项目已有有效记录迁移目录。以下记录与替代规则适用于全部有价值项目笔记。
+正式 ADR 通常同时满足难以逆转、缺少背景难理解和真实取舍三项条件。未满足三项、但仍有长期价值的机制写入 subsystems，业务约束的由来写入 context，错误与恢复经验写入 errors，术语写入 glossary。不要据此删除有价值知识，也不强制把项目已有有效记录迁移目录。以下记录与替代规则适用于全部有价值项目笔记。
 
 ## 何时新增或更新
 
-只有代码、测试和现有文档不能解释的长期理由，才新建或更新笔记。机械搬迁、局部界面调整和执行流水通常不需要永久记录；但小改动仍可能承载长期命名、兼容性或所有权决定，不能只看 diff 大小。
+背景和取舍只补充代码、测试和现有文档不能解释的长期理由。现行契约与错误经验按各自的适用条件维护，变更同步核对相关索引。机械搬迁、局部界面调整和执行流水通常不需要永久记录；但小改动仍可能承载长期命名、兼容性或所有权决定，不能只看 diff 大小。
 
 已有记录负责同一决定时，更新它，不再创建副本。每篇新笔记都触发同主题替代关系检查：搜索同一决定、机制、旧名、新名和被拒绝方案，在同一次变更中处理已知冲突与重叠，不拖到未来全库清理。
 
@@ -131,7 +132,7 @@
 
 ## 维护与复核
 
-当前笔记检查现有路径与符号、逻辑事实、实际验证及入站链接。默认检索只读当前知识和代码，查历史时才明确进入 `.agents/dev/archive/`。归档资料出站链接可能已经过时，不给历史做无止境的链接追赶。
+当前笔记检查现有路径与符号、逻辑事实、实际验证及入站链接。默认检索只读当前知识和代码，查历史时才明确进入 `.agents/skills-hub/dev/archive/`。归档资料出站链接可能已经过时，不给历史做无止境的链接追赶。
 
 只更新亲自复核的范围，不批量刷新整库日期。没有运行环境就写“源码分析，运行未验证”；上线需要对应环境与版本的发布证据。当前代码说明实际行为，最新明确需求说明预期行为，两者不一致时并列说明差距。
 

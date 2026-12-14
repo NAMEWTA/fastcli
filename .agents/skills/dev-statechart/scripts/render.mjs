@@ -7,7 +7,7 @@ import { parseArgs } from "node:util";
 const usage = `用法：node render.mjs CHART.mmd --out FILE.svg
 
 使用本地 Pele 1.9.0 把 Mermaid 状态图渲染为 SVG，并嵌入完整浅色/深色主题。
-指定目标项目 temp/dev/ 下的输出文件，已有文件不会被覆盖。
+指定目标项目 temp/skills-hub/dev/ 下的输出文件，已有文件不会被覆盖。
 可选 STATECHART_PELE_MODULE 指向已经安装的本地 Pele 模块入口。
 本命令不下载依赖，不发送模型到远程服务。`;
 

@@ -7,6 +7,8 @@
 - [对抗性质询](adversarial-review.md)
 - [影响范围](change-impact.md)
 - [评测](eval.md)
+- [公开内容与披露](public-content.md)
+- [双宿主与多预设对照](host-parity.md)
 - [审查基线](review-baseline.md)
 - [审查报告模板](review-report.md)
 - [审查机器人分类](review-triage.md)

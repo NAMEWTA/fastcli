@@ -121,4 +121,4 @@ pnpm typecheck
 
 构建产物位于 `dist/`。可用 `pnpm dev` 监听改动。CI 在 Windows、macOS 和 Linux 上先构建再测试。测试使用临时目录、伪 AI CLI 和伪 npm，Windows 上的符号链接用例需要创建文件符号链接的权限。模块入口和开发约束见 [AGENTS.md](AGENTS.md)，版本变化见 [CHANGELOG.md](CHANGELOG.md)。
 
-`v*` 标签触发 GitHub Actions 构建、测试并暂存 npm 包。维护者在 npm 的 Staged Packages 中通过 2FA 批准后，版本才会公开上架。补交及核验步骤见 [npm 发布手册](.agents/dev/deploy/npm/runbook.md)。
+`v*` 标签触发 GitHub Actions 构建、测试并暂存 npm 包。维护者在 npm 的 Staged Packages 中通过 2FA 批准后，版本才会公开上架。补交及核验步骤见 [npm 发布手册](.agents/skills-hub/dev/deploy/npm/runbook.md)。

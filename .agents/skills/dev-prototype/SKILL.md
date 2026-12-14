@@ -1,6 +1,6 @@
 ---
 name: dev-prototype
-description: 将已对齐的 change 需求、规格和设计转成可完整交互的 HTML 原型，沿用当前项目的布局、配色、组件和交互，供用户可视化走查并确认具体版本，作为实施与验收依据。用于“先做原型让我确认”“用可交互页面对齐理解”“按文档演示完整流程”；也承接明确的探索原型。需求材料整理用 dev-intake，未决产品取舍用 dev-grill，设计系统用 dev-ui-design，真实产品实现用 dev-build。
+description: 将已对齐的 change 需求、规格和设计转成可完整交互的 HTML 原型，沿用当前项目的布局、配色、组件和交互，供用户可视化走查并确认具体版本，作为实施与验收依据。用于“先做原型让我确认”“用可交互页面对齐理解”“按文档演示完整流程”；也承接明确的探索原型。需求材料整理用 dev-intake，未决产品取舍用 dev-grill，项目已有设计规范可直接读取，真实产品实现用 dev-build。
 ---
 
 # 可视化意图确认
@@ -22,7 +22,7 @@ description: 将已对齐的 change 需求、规格和设计转成可完整交�
 
 完整读取本次来源、讨论、最终需求、规格、设计和约束；已有文档用真实路径引用，不为了形式再写一套。材料散乱或目标表达待整理时调用 `dev-intake`；存在证据不能替用户决定的产品取舍时调用 `dev-grill`。携带已有决定与记录位置，只解决影响当前产物的缺口，完成后继续原型任务。
 
-检查实际页面、路由、组件、tokens、样式、图标、字体、截图及键盘/滚动/弹层习惯。技术栈名称不能证明视觉风格。沿用项目认可的布局、密度、配色和交互；需要补设计时调用 `dev-ui-design`，不凭个人偏好换肤。全新项目没有基线时明确说明，并按用户已有方向工作。
+检查实际页面、路由、组件、tokens、样式、图标、字体、截图及键盘/滚动/弹层习惯。技术栈名称不能证明视觉风格。沿用项目认可的布局、密度、配色和交互；直接读取已有或用户提供的设计规范。仅当用户同时要求提取或制定规范时组合 `dev-ui-design`，将其产物用于本次原型。全新项目没有基线时明确说明，并按用户已有方向工作。
 
 ## 做到可以亲自体验
 
@@ -30,7 +30,7 @@ description: 将已对齐的 change 需求、规格和设计转成可完整交�
 
 关键按钮、表单、列表、抽屉和导航必须产生实际的前端状态变化；成功提示不能替代列表/详情的结果更新。使用明确标注的模拟数据，提供自由操作、必要的引导演练和确定性重置。模拟发送、连接或保存不能连接真实外部写操作。
 
-默认交付 `.agents/dev/changes/<日期-主题>/prototype/index.html` 和必要本地资源。简单场景用自包含 HTML；复杂场景可复用当前项目组件和构建工具，但要交付可打开的 HTML 入口、完整资源与可靠启动说明。临时预览链接和截图只作补充，不是唯一产物。示例包只演示证据定位，不作为项目默认视觉模板。
+默认交付 `.agents/skills-hub/dev/changes/<日期-主题>/prototype/index.html` 和必要本地资源。简单场景用自包含 HTML；复杂场景可复用当前项目组件和构建工具，但要交付可打开的 HTML 入口、完整资源与可靠启动说明。临时预览链接和截图只作补充，不是唯一产物。示例包只演示证据定位，不作为项目默认视觉模板。
 
 在可用浏览器中实际走通用户旅程并修复；检查同一页面、状态、视口、主题及必要键盘/焦点行为。不能把静态阅读、构建成功、按钮存在或子代理报告写成浏览器验证。工具不可用时交付可检查产物，明确缺少的验证；用户可以完成实际走查，不能由 Agent 补写不存在的结果。
 
@@ -43,8 +43,8 @@ description: 将已对齐的 change 需求、规格和设计转成可完整交�
 固定提交或保留的不可变快照应能恢复当时的 HTML 及全部 CSS/JS/图片/字体等依赖。需要校验内容是否改变时，使用[目录指纹工具](scripts/fingerprint.mjs)：
 
 ```text
-node .agents/skills/dev-prototype/scripts/fingerprint.mjs .agents/dev/changes/<日期-主题>/prototype
-node .agents/skills/dev-prototype/scripts/fingerprint.mjs .agents/dev/changes/<日期-主题>/prototype --expect <已记录的SHA256>
+node .agents/skills/dev-prototype/scripts/fingerprint.mjs .agents/skills-hub/dev/changes/<日期-主题>/prototype
+node .agents/skills/dev-prototype/scripts/fingerprint.mjs .agents/skills-hub/dev/changes/<日期-主题>/prototype --expect <已记录的SHA256>
 ```
 
 指纹不是备份，不证明用户确认或浏览器效果；不要把输出重定向进被计算的目录。资源改变时保留旧确认版本，核对影响并更新引用；影响体验的范围重新对齐，不能只改文件继续沿用旧确认。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "探索系统能力上限"
+  short_description: "从第一性原理寻找固定资源下的系统级突破，交付有证据、收益上限和验证方法的方案"
+  default_prompt: "使用 $dev-breakthrough 探索在现有资源与质量约束下，这项能力有没有提升 100 倍的路径。查代码、运行证据和相关资料，将方案写入指定或新建的 Change，先不改代码。"

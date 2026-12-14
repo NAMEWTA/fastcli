@@ -26,7 +26,7 @@
 ## 参考文档
 
 - `dev-spec`（完整实施简报）：在原权威记录中补足可独立实施、审查和验收的行为契约。
-- [范围决定](scope-boundaries.md)：`.agents/dev/notes/context/scope-decisions/` 知识库如何工作。
+- [范围决定](scope-boundaries.md)：`.agents/skills-hub/dev/notes/context/scope-decisions/` 知识库如何工作。
 
 ## 角色
 
@@ -75,7 +75,7 @@ PR 在范围内时，把外部 PR 也放进这些组，每行标注 `[PR]` 或 `
 
 ## 整理指定事项或 PR
 
-1. **收集上下文。** 阅读完整事项或 PR，包括正文、评论、标签、作者和日期；PR 还要阅读差异。解析已有分诊笔记，避免重复询问已解决的问题。使用项目领域词汇表探索相关代码，尊重相关区域的 ADR。针对现状核对两项：其一，**已有实现检查**，按领域概念而不只按请求措辞搜索已有能力，并报告查过哪里及适用版本；如果已存在，记录已实现证据，整理处理建议，不能仅凭名称相同下结论。其二，**先前拒绝检查**，阅读 `.agents/dev/notes/context/scope-decisions/` 中相关记录，指出类似请求。跨报告查重由 `dev-issue-triage` 负责。
+1. **收集上下文。** 阅读完整事项或 PR，包括正文、评论、标签、作者和日期；PR 还要阅读差异。解析已有分诊笔记，避免重复询问已解决的问题。使用项目领域词汇表探索相关代码，尊重相关区域的 ADR。针对现状核对两项：其一，**已有实现检查**，按领域概念而不只按请求措辞搜索已有能力，并报告查过哪里及适用版本；如果已存在，记录已实现证据，整理处理建议，不能仅凭名称相同下结论。其二，**先前拒绝检查**，阅读 `.agents/skills-hub/dev/notes/context/scope-decisions/` 中相关记录，指出类似请求。跨报告查重由 `dev-issue-triage` 负责。
 
 2. **提出下一步建议。** 说明来源中的已有类别与状态、相关代码情况、已确认目标和仍缺的信息。需要新的分类、查重或分流结论时引用 `dev-issue-triage` 的结果。用户明确要求先审建议时等待；已要求处理时，在既有授权内继续。
 
@@ -88,9 +88,9 @@ PR 在范围内时，把外部 PR 也放进这些组，每行标注 `[PR]` 或 `
    - `ready-for-human`：结构与智能体简报相同，但说明为什么不能委派，例如判断取舍、外部权限、设计决定、人工测试。
    - `needs-info`：发布分诊笔记，模板见下文。
    - `wontfix`：关闭事项，评论内容取决于**原因**：
-     - **已经实现**：代码库中已有此变更。指出所在位置；**不要**写入 `.agents/dev/notes/context/scope-decisions/`，该知识库用于记录被拒绝的请求，而不是已实现的功能。
+     - **已经实现**：代码库中已有此变更。指出所在位置；**不要**写入 `.agents/skills-hub/dev/notes/context/scope-decisions/`，该知识库用于记录被拒绝的请求，而不是已实现的功能。
      - **拒绝，缺陷**：礼貌解释，然后关闭。
-     - **拒绝，增强**：写入 `.agents/dev/notes/context/scope-decisions/`，在评论中链接它，然后关闭，见 [范围决定](scope-boundaries.md)。
+     - **拒绝，增强**：写入 `.agents/skills-hub/dev/notes/context/scope-decisions/`，在评论中链接它，然后关闭，见 [范围决定](scope-boundaries.md)。
    - `needs-triage`：应用角色。如有部分进展，可选择评论。
 
 ## 快速覆盖状态

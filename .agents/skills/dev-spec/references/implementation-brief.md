@@ -8,7 +8,7 @@
 
 完整实施简报是供独立实施者使用的一种行为契约形式，由 `dev-spec` 负责补足。来源整理中的轻量 brief 只记录已有目标、事实、范围、决定与缺口，不要求预先填写下面的全部内容。
 
-先核对已有记录是否足以独立实施、审查和验收：行为与边界明确，完成条件可观察，关键约束和仍阻塞的决定可辨认。已经充分就复用，不因文件名不是 `spec.md` 而改写。存在缺口时在同一权威文档中补足；可以继续完善 `brief.md`，也可以沿用已有 `spec.md` 或事项正文。一份变更只有一份权威行为契约，其他产物引用其相关部分。
+使用这种写法时，将正文保存于当前 Change 的 `spec.md`。先核对目标行为、边界、可观察验收、关键约束和待决事项。已有规格充分就直接复用，有缺口就原处补足。旧 brief 或事项内容按[规格落盘与迁移](specification-method.md#规格落盘与迁移)用作规格输入。
 
 契约可以是本地 Markdown，或在已获授权时发布为事项／PR 评论。明确哪一处是维护位置；同步副本注明来源和版本，不各自更新。原始正文和讨论提供上下文，最新已接受的行为约定及其来源才是本次实施依据。
 
@@ -115,34 +115,34 @@
 ## 智能体简报
 
 **类别：** enhancement
-**摘要：** 支持使用 `.agents/dev/notes/context/scope-decisions/` 目录跟踪被拒绝的功能请求
+**摘要：** 支持使用 `.agents/skills-hub/dev/notes/context/scope-decisions/` 目录跟踪被拒绝的功能请求
 
 **当前行为：**
 功能请求被拒绝时，以 `wontfix` 标签和评论关闭事项。
 决定和理由没有持久记录。以后遇到类似请求，维护者只能回忆或搜索先前讨论。
 
 **目标行为：**
-被拒绝的功能请求应记在 `.agents/dev/notes/context/scope-decisions/<concept>.md` 文件中，
+被拒绝的功能请求应记在 `.agents/skills-hub/dev/notes/context/scope-decisions/<concept>.md` 文件中，
 包含决定、理由，以及所有曾提出该功能的事项链接。
 分诊新事项时，应检查这些文件是否匹配。
 
 **关键接口：**
-- `.agents/dev/notes/context/scope-decisions/` 中的 Markdown 文件格式：每个文件应有
+- `.agents/skills-hub/dev/notes/context/scope-decisions/` 中每份概念记录应有
   `# 概念名称` 标题、`**决定：**` 行、`**原因：**` 行，
   以及列出事项链接的 `**先前请求：**` 列表
-- 分诊流程应尽早读取所有 `.agents/dev/notes/context/scope-decisions/*.md`，
+- 分诊流程应尽早按 `.agents/skills-hub/dev/notes/context/scope-decisions/AGENTS.md` 选择相关的范围决定，
   按概念相似性与新事项匹配
 
 **验收条件：**
-- [ ] 已授权拒绝功能后，在 `.agents/dev/notes/context/scope-decisions/` 中创建或更新文件
-- [ ] 文件包含决定、理由和被关闭事项的链接
+- [ ] 已授权拒绝功能后，在 `.agents/skills-hub/dev/notes/context/scope-decisions/` 中创建或更新文件
+- [ ] 文件包含决定、理由和被关闭事项的链接，分类索引能按概念找到它
 - [ ] 已有匹配文件时，把新事项追加到“先前请求”，而不是创建重复文件
 - [ ] 分诊检查已有文件，新事项与先前拒绝匹配时，明确提出该记录
 
 **范围之外：**
 - 自动确认匹配，匹配由人确认
 - 重新开启先前被拒绝的功能
-- 缺陷报告，只有增强请求的拒绝才进入 `.agents/dev/notes/context/scope-decisions/`
+- 缺陷报告，只有增强请求的拒绝才进入 `.agents/skills-hub/dev/notes/context/scope-decisions/`
 ```
 
 ### 好的智能体简报：PR

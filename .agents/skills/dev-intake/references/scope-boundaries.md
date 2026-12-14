@@ -4,11 +4,11 @@
 
 - [目录结构](#目录结构)
 - [文件格式](#文件格式)
-- [何时检查 `.agents/dev/notes/context/scope-decisions/`](#何时检查-agentsnotescontextscope-decisions)
-- [何时写入 `.agents/dev/notes/context/scope-decisions/`](#何时写入-agentsnotescontextscope-decisions)
+- [何时检查 `.agents/skills-hub/dev/notes/context/scope-decisions/`](#何时检查-agentsskills-hubdevnotescontextscope-decisions)
+- [何时写入 `.agents/skills-hub/dev/notes/context/scope-decisions/`](#何时写入-agentsskills-hubdevnotescontextscope-decisions)
 - [更新或移除范围之外文件](#更新或移除范围之外文件)
 
-仓库的 `.agents/dev/notes/context/scope-decisions/` 目录持久记录被拒绝的功能请求。它有两个用途：
+仓库的 `.agents/skills-hub/dev/notes/context/scope-decisions/` 目录持久记录被拒绝的功能请求。它有两个用途：
 
 1. **组织记忆**：记录功能为什么被拒绝，让事项关闭后理由不会丢失。
 2. **去重**：新事项与先前拒绝匹配时，技能可以提出已有决定，而不必重新争论。
@@ -16,7 +16,8 @@
 ## 目录结构
 
 ```text
-.agents/dev/notes/context/scope-decisions/
+.agents/skills-hub/dev/notes/context/scope-decisions/
+├── AGENTS.md
 ├── dark-mode.md
 ├── plugin-system.md
 └── graphql-api.md
@@ -74,13 +75,13 @@ interface ThemeConfig {
 
 理由应持久。避免引用暂时情况，例如“现在太忙”；那是延期，不是真正拒绝。
 
-## 何时检查 `.agents/dev/notes/context/scope-decisions/`
+## 何时检查 `.agents/skills-hub/dev/notes/context/scope-decisions/`
 
-分诊第 1 步收集上下文时，阅读 `.agents/dev/notes/context/scope-decisions/` 的全部文件。评估新事项时：
+分诊第 1 步收集上下文时，按概念和别名从 `.agents/skills-hub/dev/notes/context/AGENTS.md` 进入 `scope-decisions/AGENTS.md`，只读命中的决定。覆盖不足时查该分类内的标题、别名与既有理由，必要时核对与本次范围有关的全部决定。评估新事项时：
 
 - 检查请求是否匹配已有范围之外概念。
 - 按概念相似性匹配，而非关键词，例如“夜间主题”匹配 `dark-mode.md`。
-- 如果匹配，向维护者提出：“这与 `.agents/dev/notes/context/scope-decisions/dark-mode.md` 相似，之前因 [理由] 拒绝过。你现在仍然持相同看法吗？”
+- 如果匹配，向维护者提出：“这与 `.agents/skills-hub/dev/notes/context/scope-decisions/dark-mode.md` 相似，之前因 [理由] 拒绝过。你现在仍然持相同看法吗？”
 
 维护者可能：
 
@@ -88,7 +89,7 @@ interface ThemeConfig {
 - **重新考虑**：删除或更新该文件，事项进入普通分诊。
 - **不同意**：两个事项相关但不同，继续普通分诊。
 
-## 何时写入 `.agents/dev/notes/context/scope-decisions/`
+## 何时写入 `.agents/skills-hub/dev/notes/context/scope-decisions/`
 
 只有**增强**请求而非缺陷，被以 `wontfix` **拒绝**时才写入。这同样适用于增强类 PR：在这里记录被拒绝 PR，防止相同请求以新代码的形式再次出现。
 
@@ -97,9 +98,9 @@ interface ThemeConfig {
 流程：
 
 1. 维护者决定某功能请求不在范围内。
-2. 检查是否已有匹配的 `.agents/dev/notes/context/scope-decisions/` 文件。
+2. 检查是否已有匹配的 `.agents/skills-hub/dev/notes/context/scope-decisions/` 文件。
 3. 如果有，把新事项追加到“先前请求”列表。
-4. 如果没有，新建文件，包含概念名称、决定、理由和第一条先前请求。
+4. 如果没有，新建文件，包含概念名称、决定、理由和第一条先前请求。首次写入或改名、移除时同步维护本目录的 `AGENTS.md`，核对上层入口。索引只按概念指向正文，不作为被拒请求。
 5. 已授权发布评论时解释决定并提及该文件；否则在本地简报记录待发布内容。
 6. 用户已授权关闭时，按现有跟踪器约定关闭；否则只交付本地记录和建议，不写入外部系统。
 

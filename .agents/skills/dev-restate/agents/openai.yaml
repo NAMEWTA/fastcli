@@ -1,0 +1,4 @@
+interface:
+  display_name: "意图复述"
+  short_description: "用自己的话讲清整段对话中我想解决的问题、期望结果和限制，方便我纠正"
+  default_prompt: "使用 $dev-restate 回顾刚才的讨论，按我的最新更正复述我到底想要什么。把你拿不准的地方单独说，先让我核对。"

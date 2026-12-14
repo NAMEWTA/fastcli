@@ -40,11 +40,12 @@
 
 | 类型 | 判定特征 | 默认位置 |
 | --- | --- | --- |
-| 正式 ADR | 难逆转、缺背景难懂、真实取舍同时成立 | `.agents/dev/notes/decisions/` |
-| 领域用语 | 本项目特有概念、用户别名与易混对象 | `.agents/dev/notes/glossary.md` |
-| 模块背景和规则 | 当前稳定机制、责任和业务约束 | `.agents/dev/notes/context/` |
-| 可复用错误与恢复 | 真实症状、触发条件、原因、处置和验证 | `.agents/dev/notes/errors/` |
-| 跨页面设计规则 | 有实现依据的组件与交互约束 | 现有设计说明或模块背景 |
-| 学习导读 | 能帮助接手的完整运行路径 | `.agents/dev/notes/learning/` |
+| 正式 ADR | 难逆转、缺背景难懂、真实取舍同时成立 | `.agents/skills-hub/dev/notes/decisions/` |
+| 领域用语 | 本项目特有概念、用户别名与易混对象 | `.agents/skills-hub/dev/notes/glossary.md` |
+| 当前子系统 | 实际机制、职责、边界与验证 | `.agents/skills-hub/dev/notes/subsystems/` |
+| 模块背景 | 业务约束形成的原因 | `.agents/skills-hub/dev/notes/context/` |
+| 可复用错误与恢复 | 真实症状、触发条件、原因、处置和验证 | `.agents/skills-hub/dev/notes/errors/` |
+| 跨页面设计规则 | 有实现依据的组件与交互约束 | 子系统契约引用已确认的设计依据 |
+| 学习导读 | 能帮助接手的完整运行路径 | `.agents/skills-hub/dev/notes/learning/` |
 
-新增资料统一位于 `.agents/dev/`，既有记录先按真实位置查阅引用，不擅自批量迁移或重命名。暂时性内容留在对应需求，明确归档时按[收尾方法](change-closure.md)保存到 `.agents/dev/archive/changes/<result>/<type>_<YYYY-MM-DD>-<slug>/`，result 为 implemented 或 rejected；保留原创建日期、内容与历史身份并修复链接，旧历史不自动迁移。已有独立复盘按真实位置引用。
+新增资料统一位于 `.agents/skills-hub/dev/`，既有记录先按真实位置查阅引用，不擅自批量迁移或重命名。暂时性内容留在对应需求，明确归档时按[收尾方法](change-closure.md)保存到 `.agents/skills-hub/dev/archive/changes/<result>/<type>_<YYYY-MM-DD>-<slug>/`，result 为 implemented 或 rejected；保留原创建日期、内容与历史身份并修复链接，旧历史不自动迁移。已有独立复盘按真实位置引用。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "环境部署"
+  short_description: "部署或切换制品、回滚发布配置、执行应用迁移，核实版本与业务入口"
+  default_prompt: "使用 $ops-deploy 部署指定目标环境，核对实际制品、业务验证和恢复记录。"
