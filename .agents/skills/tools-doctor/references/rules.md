@@ -10,7 +10,7 @@
 
 ## 只读盘点
 
-可在任意目录用 Node.js 22.14+ 运行本包的[盘点脚本](../scripts/inspect.mjs)。第一个参数必须是已核实的项目根绝对路径，后面逐个给已确认的领域名，可选 `dev`、`home`、`ops`、`system`、`tools`。例中替换两处绝对路径。若目标只安装本技能，传 `tools` 即可。
+可在任意目录用 Node.js 22.14+ 运行本包的[盘点脚本](../scripts/inspect.mjs)。第一个参数必须是已核实的项目根绝对路径，后面逐个给已确认的领域名，可选 `dev`、`home`、`ops`、`system`、`tools`、`offices`、`learning`。已安装 `offices-poster` 或已有海报资料时才检查 `offices`。例中替换两处绝对路径。若目标只安装本技能，传 `tools` 即可。
 
 ```sh
 node "/当前包/scripts/inspect.mjs" "/目标项目" tools dev
@@ -40,6 +40,8 @@ node "/当前包/scripts/inspect.mjs" "/目标项目" tools dev
 | ops | [ops](../assets/navigation/ops.md) |
 | system | [system](../assets/navigation/system.md) |
 | tools | [tools](../assets/navigation/tools.md) |
+| offices | [offices](../assets/navigation/offices.md)，海报系列索引与知识由 `offices-poster` 按需维护 |
+| learning | [learning](../assets/navigation/learning.md)，保护索引、文章、反馈、计划与课次，保留旧阅读档案，不改写文档内的路径示例 |
 
 项目根 `AGENTS.md` 由项目维护。有效业务指针变化时，在授权范围内只改受影响的链接。Home 内部语义交 `home-doctor` 诊断，再由 `home-knowledge` 或 `home-setup` 按职责处理。剧本索引 `tools/playbooks/AGENTS.md` 和项目知识分类索引由原方法随实际内容维护。没有真实内容时不预建剧本、Change、报告、运行、主机、知识分类或临时目录。
 

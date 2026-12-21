@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>UI 细节微案例 · dev-ui-design</title>
+  <title>产品界面精修案例</title>
   <link rel="stylesheet" href="styles.css">
   <script src="examples.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#cases">跳到案例</a>
   <header class="page-header">
-    <p class="eyebrow">dev-ui-design · 原创教学样例</p>
-    <h1>把细节改到具体位置</h1>
-    <p class="intro">八组相同内容、相同功能的前后对照。观察一个局部关系，解释改变了什么，再检查它在真实状态中是否成立。</p>
-    <p class="resource-links"><a href="../../references/visual-refinement.md">精修方法</a><a href="../../references/layout-review.md">布局审查</a><a href="../../references/product-ui.md">产品 UI 验收</a></p>
+    <h1>产品界面精修案例</h1>
+    <p class="intro">操作任意一边，对照同一任务在调整前后的变化。可切换主题、容器宽度和文字大小。</p>
+    <p class="resource-links"><a href="workspace.html">整屏对照《校样批注》</a><a href="../../references/visual-refinement.md">精修方法</a><a href="../../references/layout-review.md">布局审查</a><a href="../../references/product-ui.md">产品 UI 验收</a></p>
     <nav class="case-nav" aria-label="案例索引">
-      <a href="#c1">1 选择容器</a><a href="#c2">2 文字层级</a><a href="#c3">3 数字与状态</a><a href="#c4">4 分组留白</a><a href="#c5">5 图文对齐</a><a href="#c6">6 操作主次</a><a href="#c7">7 嵌套圆角</a><a href="#c8">8 表面边界</a>
+      <a href="#c1">1 选择容器</a><a href="#c2">2 文字层级</a><a href="#c3">3 数字与状态</a><a href="#c4">4 分组留白</a><a href="#c5">5 图文对齐</a><a href="#c6">6 操作主次</a><a href="#c7">7 嵌套圆角</a><a href="#c8">8 表面边界</a><a href="#c9">9 精简复核队列</a>
+      <a href="#c10">10 字段与操作同行</a>
     </nav>
     <div class="lab-controls" aria-label="对照环境">
       <label>主题<select id="theme"><option value="light">浅色</option><option value="dark">深色</option></select></label>
       <label>样例容器<select id="sample-width"><option value="fluid">随窗口</option><option value="narrow">最多 320px</option></select></label>
       <label>文字大小<select id="text-size"><option value="100">100%</option><option value="200">200%</option></select></label>
     </div>
-    <p class="environment-note">离线可用；操作只改变本页示例状态。字体为本机系统栈，图标为原创示意图，不冒充已加载 Geist 或 Reicon。实际字体、浏览器与缩放结果需在运行环境中核对。容器开关不等于真实设备测试。</p>
+    <p class="environment-note">可离线操作，数据仅在本页模拟。使用本机字体和原创示意图。窄容器只改变样例宽度，实际视口和设备需另行测试。</p>
     <noscript><p class="notice">启用 JavaScript 后可显示同步对照和操作示例。下面的方法说明仍可阅读。</p></noscript>
   </header>
 
@@ -38,12 +38,12 @@
     </section>
 
     <section id="c2" class="case" aria-labelledby="c2-title">
-      <header class="case-header"><span class="case-number">案例 2</span><h2 id="c2-title">文字层级不只靠字号</h2><p>保留相同文字角色和字号，通过字重、间隔与换行方式区分标题、正文和辅助信息。两边都保持可读的文字颜色。</p></header>
+      <header class="case-header"><span class="case-number">案例 2</span><h2 id="c2-title">去掉粗体后，标题还能被找到吗</h2><p>两边都用三档字号。调整后统一用常规字重，靠位置、间距和换行区分标题与辅助信息。</p></header>
       <div class="case-controls"><label>文案长度<select id="copy-length"><option value="long">长标题与混排</option><option value="short">短标题</option></select></label></div>
       <div class="comparison" data-case="c2"></div>
       <p class="case-status" data-status="c2">标题的 balance 是渐进增强；不支持时保留自然换行。实际断点随字体与容器变化。</p>
       <dl class="case-notes"><div><dt>只改</dt><dd>字重角色、标题与正文间隔、短标题的换行增强；不缩小辅助文字或改写内容。</dd></div><div><dt>适用与原因</dt><dd>全区都加粗时，重要信息反而不明确。标题和正文需要不同职责。</dd></div><div><dt>例外</dt><dd>海报的有意断行可以保留。中文不套用拉丁大写字形裁切，也不把 ch 当汉字数。</dd></div><div><dt>复验</dt><dd>切换长短文案与窄容器，检查中文标点、API 混排、文件名、200% 文字。</dd></div></dl>
-      <template id="sample-c2"><article class="type-example"><p class="type-meta">材料复核 · 待发布</p><h3 class="type-title" data-copy-title>数据产权登记材料复核（第二批）与 API 调用说明</h3><p class="type-body" data-copy-body>发布前，请核对材料名称、授权范围与附件版本。API 调用说明和登记材料应当一起归档，便于后续查询。</p><div class="type-file"><strong>附件名称</strong><p data-copy-file>数据产权登记材料_第二批_授权范围与API调用说明_v2.1.0.pdf</p></div><p class="type-help">更新于 2026-12-04。此时间为教学数据。</p></article></template>
+      <template id="sample-c2"><article class="type-example"><p class="type-meta">待发布</p><h3 class="type-title" data-copy-title>数据产权登记材料复核（第二批）与 API 调用说明</h3><p class="type-body" data-copy-body>发布前，请核对材料名称、授权范围与附件版本。API 调用说明和登记材料应当一起归档，便于后续查询。</p><div class="type-file"><strong>附件名称</strong><p data-copy-file>数据产权登记材料_第二批_授权范围与API调用说明_v2.1.0.pdf</p></div><p class="type-help">更新于 2026-12-04。此时间为教学数据。</p></article></template>
     </section>
 
     <section id="c3" class="case" aria-labelledby="c3-title">
@@ -88,7 +88,7 @@
       <div class="comparison" data-case="c7"></div>
       <p class="case-status" data-status="c7" role="status">当前筛选：全部。远离外角的筛选药丸保留独立形状。</p>
       <dl class="case-notes"><div><dt>只改</dt><dd>紧邻内表面的圆角由 24px 调整为 16px；外半径和轮廓间距不变。</dd></div><div><dt>适用与原因</dt><dd>两条对应轮廓需要近似同心。数字来自本案例的明确几何关系。</dd></div><div><dt>例外</dt><dd>下方独立筛选药丸不沿外框做减法。不同曲率、较远控件也不强制同心。</dd></div><div><dt>复验</dt><dd>开标记对照实际轮廓，缩窄后检查内容与裁切；Tab 到药丸，焦点环不被剪掉。</dd></div></dl>
-      <template id="sample-c7"><div class="radius-example"><div class="radius-shell"><div class="radius-inner"><strong>材料归档</strong><p>本次共 3 份材料，保留完整版本记录。</p></div><svg class="radius-guide" aria-hidden="true" viewBox="0 0 104 72"><path class="outer-arc" d="M0 24A24 24 0 0 1 24 0"/><path class="inner-arc" data-inner-arc d="M8 32A24 24 0 0 1 32 8"/><path d="M0 42H8 M0 38V46 M8 38V46"/><text x="14" y="46">内缩 8px</text><text x="42" y="15">外 R24</text></svg></div><p class="radius-values" data-radius-values>外 R24 · 内缩 8 · 内 R24</p><div class="pill-row" role="group" aria-label="归档筛选"><button type="button" class="pill" data-filter="all" aria-pressed="true">全部</button><button type="button" class="pill" data-filter="recent" aria-pressed="false">最近更新</button></div><p data-filter-result>显示全部 3 份材料。</p></div></template>
+      <template id="sample-c7"><div class="radius-example"><div class="radius-shell"><div class="radius-inner"><strong>材料归档</strong><p>本次共 3 份材料，保留完整版本记录。</p></div><svg class="radius-guide" aria-hidden="true" viewBox="0 0 104 72"><path class="outer-arc" d="M0 24A24 24 0 0 1 24 0"/><path class="inner-arc" data-inner-arc d="M8 32A24 24 0 0 1 32 8"/><path d="M0 42H8 M0 38V46 M8 38V46"/><text x="14" y="46">内缩 8px</text><text x="42" y="15">外 R24</text></svg></div><p class="radius-values" data-radius-values>外 R24，内缩 8，内 R24</p><div class="pill-row" role="group" aria-label="归档筛选"><button type="button" class="pill" data-filter="all" aria-pressed="true">全部</button><button type="button" class="pill" data-filter="recent" aria-pressed="false">最近更新</button></div><p data-filter-result>显示全部 3 份材料。</p></div></template>
     </section>
 
     <section id="c8" class="case" aria-labelledby="c8-title">
@@ -98,7 +98,85 @@
       <dl class="case-notes"><div><dt>只改</dt><dd>外层边界与阴影强度、媒体内收边缘；图片、文案、输入框和搜索结果一致。</dd></div><div><dt>适用与原因</dt><dd>内容分组、媒体边缘和输入控件边界承担不同任务，不需要同样显著。</dd></div><div><dt>例外</dt><dd>保留必要的输入边框；不全局给透明 logo 或全出血图片加轮廓。强制颜色模式保留系统边界。</dd></div><div><dt>复验</dt><dd>搜索“授权”与无结果文本；切换主题和强制颜色，检查图片、输入框与结果边界。</dd></div></dl>
       <template id="sample-c8"><div class="surface-example"><article class="depth-card"><div class="media-frame"><svg class="document-cover" viewBox="0 0 320 150" role="img" aria-labelledby="cover-title"><title id="cover-title">白底归档文档封面的原创示意图</title><rect width="320" height="150" fill="#fff"/><rect x="24" y="24" width="108" height="8" rx="2" fill="#2d343b"/><rect x="24" y="44" width="70" height="4" rx="2" fill="#5a6570"/><path d="M228 32h38l22 22v64h-60z M266 32v24h22 M240 76h34 M240 88h34 M240 100h22" fill="none" stroke="#607080" stroke-width="2"/><path d="M24 94h132 M24 107h104 M24 120h120" stroke="#b9c2ca" stroke-width="3"/></svg></div><h3>季度归档简报</h3><p>集中查看申请、授权范围与版本记录。</p><label class="field" for="file-search">查找文件<input id="file-search" type="search" data-file-search placeholder="例如：授权" autocomplete="off"></label><ul class="document-results"><li data-document="登记申请表">登记申请表.pdf</li><li data-document="授权范围说明">授权范围说明.md</li></ul><p class="empty-result" data-empty-result hidden>没有匹配文件。请修改或清空关键词。</p></article></div></template>
     </section>
+    <section id="c9" class="case" aria-labelledby="c9-title">
+      <header class="case-header">
+        <span class="case-number">案例 9</span>
+        <h2 id="c9-title">精简复核队列</h2>
+        <p>找出待复核的文件，刷新后检查结果。两边采用同一份模拟数据，保留相同的筛选和刷新操作。</p>
+      </header>
+      <div class="case-controls">
+        <label>下次刷新结果
+          <select id="queue-outcome">
+            <option value="error">刷新失败</option>
+            <option value="complete">全部已复核</option>
+            <option value="pending">仍有一份待复核</option>
+            <option value="empty">暂无文件</option>
+          </select>
+        </label>
+      </div>
+      <div class="comparison" data-case="c9"></div>
+      <dl class="case-notes">
+        <div><dt>删掉的内容</dt><dd>分区标签、重复小标题、操作说明、中圆点与按钮尾箭头。文件名、负责人、状态和操作都保留。</dd></div>
+        <div><dt>保留的依据</dt><dd>用户需要知道谁负责、还有哪些文件没复核。刷新失败时标明当前仍是上次的结果。</dd></div>
+        <div><dt>反例</dt><dd>筛选结果为空时能取消筛选，队列本来就空时没有这个必要。删掉筛选入口会让人无从恢复。</dd></div>
+        <div><dt>复验</dt><dd>勾选“只看待复核”并刷新。失败后将下次结果改为“全部已复核”，按“重试”。取消筛选查看两份文件。</dd></div>
+      </dl>
+      <template id="sample-c9">
+        <section class="review-queue" aria-labelledby="queue-heading">
+          <p data-ornament class="queue-intro">REVIEW CENTER</p>
+          <div class="queue-header">
+            <h3 id="queue-heading">复核队列</h3>
+            <button type="button" class="primary" data-refresh aria-disabled="false" aria-describedby="queue-notice">
+              <span data-refresh-label>刷新</span><span data-ornament aria-hidden="true"> →</span>
+            </button>
+          </div>
+          <p data-ornament>轻松管理每一份文件，点击刷新查看最新的复核进度。</p>
+          <p data-ornament class="queue-subtitle">文件列表</p>
+          <label class="check-row"><input type="checkbox" data-pending-only>只看待复核</label>
+          <ul class="queue-files">
+            <li>
+              <span>季度归档清单.pdf</span>
+              <span class="queue-owner"><span data-ornament> · </span>周岚负责</span>
+              <span class="queue-state"><span data-ornament> · </span><span data-review-state>待复核</span></span>
+            </li>
+            <li>
+              <span>授权范围说明.md</span>
+              <span class="queue-owner"><span data-ornament> · </span>林语负责</span>
+              <span class="queue-state"><span data-ornament> · </span><span data-review-state>已复核</span></span>
+            </li>
+          </ul>
+          <div id="queue-notice" class="queue-notice">
+            <p data-queue-notice></p>
+            <p data-queue-empty hidden></p>
+          </div>
+        </section>
+      </template>
+    </section>
+    <section id="c10" class="case" aria-labelledby="c10-title">
+      <header class="case-header">
+        <span class="case-number">案例 10</span>
+        <h2 id="c10-title">字段与操作同行</h2>
+        <p>生成一个六位随机码，比较按钮与结果框的距离。</p>
+      </header>
+      <div class="comparison" data-case="c10"></div>
+      <span class="code-announcement" data-status="c10" role="status"></span>
+      <dl class="case-notes">
+        <div><dt>同一操作</dt><dd>按钮只更新这个框。先放结果框，紧接生成按钮，空着时也保留可见标签。</dd></div>
+        <div><dt>何时换行</dt><dd>按钮按文字定宽，框占剩余空间。放不下完整的码和按钮时，按钮移到框下方。</dd></div>
+        <div><dt>反例</dt><dd>“保存全部”作用于整张表单，放在组尾。贴着最后一项容易让人误解保存范围。</dd></div>
+        <div><dt>复验</dt><dd>用 Tab 到达按钮，按回车连续生成。将样例容器设为最多 320px，文字放大到 200%，检查六位码和按钮是否完整。</dd></div>
+      </dl>
+      <template id="sample-c10">
+        <div class="field">
+          <label for="random-code">随机码</label>
+          <div class="code-row">
+            <input id="random-code" data-code type="text" readonly placeholder="未生成" autocomplete="off">
+            <button type="button" class="primary" data-generate aria-controls="random-code">生成随机码</button>
+          </div>
+        </div>
+      </template>
+    </section>
   </main>
-  <footer class="page-footer"><p>用这些样例检查判断过程，不把它们复制为业务页面皮肤。调整前保留可用性，调整后也不代表所有项目的唯一答案。</p><p><a href="../../references/visual-refinement.md">返回细节精修方法</a> · <a href="../../references/minimal-style.md">查看项目现有预设</a></p></footer>
+  <footer class="page-footer"><p>用这些样例检查判断过程，不把它们复制为业务页面皮肤。调整前保留可用性，调整后也不代表所有项目的唯一答案。</p><p><a href="../../references/visual-refinement.md">返回细节精修方法</a> <a href="../../references/minimal-style.md">查看项目现有预设</a></p></footer>
 </body>
 </html>

@@ -82,13 +82,17 @@
 | 存在廉价本地测试时，测试先行修复 bug | [`$dev-tdd`](capabilities.md) |
 | 为 `.ts` 或 `.tsx` 工作应用 TypeScript 规则 | `dev-guardrails`（`$dev-guardrails`） |
 | 用户要求、项目规范或具体注释问题需要独立评估 | `dev-guardrails`（注释审查） |
-| 去除文字中的 AI 痕迹 | `dev-writing`（`$dev-writing`） |
+| 去除技术文档中的 AI 痕迹 | `dev-writing`（`$dev-writing`） |
+| 去掉产品界面的 AI 味，判断首屏任务、分组、操作主次和用词，按视频改进工作台 | [`$dev-ui-design`](capabilities.md) 的整屏判断与细节精修 |
+| 中文回车选词时误发送，或切换标签后按钮位置跳动 | [`$dev-ui-design`](capabilities.md) 的交互审查与布局复验 |
+| 把随机码和生成按钮排在一行，调整信息密度、缺位和窄屏换行 | [`$dev-ui-design`](capabilities.md) 的布局审查 |
 | 按标准写文档、RFC、README、PR 描述或提交信息 | [`$dev-writing`](capabilities.md) |
 | 审计 CLI 与库 API 文档路径、示例、导出和旧链接 | [`$dev-writing`](capabilities.md) 的库文档站方法 |
 | 用通俗语言重新听一遍上条回复 | [`$dev-learn`](capabilities.md) |
 | 给代理脚本化操作应用并证明行为的方法 | `dev-verify`（`$dev-verify`） |
 | 多次重跑后，找回并确认原失败的可比基线 | [`$dev-verify`](capabilities.md) 的证据规则 |
 | 查看非模态浮层和复合控件的可见键盘焦点 | [`$dev-ui-design`](capabilities.md) 的交互审查 |
+| 找开关、时间滑块或数字滚动的现成源码 | [`$dev-ui-motion`](capabilities.md) |
 | 从真实父项拆子票，或只问哪张可认领 | 拆票用 [`$dev-plan`](capabilities.md)，只读查询用 [`$dev-issue`](capabilities.md) |
 | 让验证技能及其功能图重新符合应用 | `dev-verify`（`$dev-verify`） |
 | 形式化验证竞态、不变量及测试难以触达的属性 | [`$dev-formal-verify`](capabilities.md) |

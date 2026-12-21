@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN" data-step="4" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>整屏精修对照｜校样批注</title>
+  <link rel="stylesheet" href="workspace.css">
+  <script src="workspace.js" defer></script>
+</head>
+<body>
+  <header class="guide">
+    <div class="heading">
+      <a href="index.html">局部精修案例</a>
+      <h1>整屏对照</h1>
+      <a href="../../references/workspace-review.md">查看判断方法</a>
+    </div>
+    <div class="tools">
+      <fieldset aria-label="逐步调整同一份校样">
+        <div class="steps">
+          <label><input type="radio" name="step" value="1">初稿</label>
+          <label><input type="radio" name="step" value="2">调整布局</label>
+          <label><input type="radio" name="step" value="3">收敛强调</label>
+          <label><input type="radio" name="step" value="4" checked>说清动作</label>
+        </div>
+      </fieldset>
+      <div class="options">
+        <label><input type="checkbox" id="dark">深色</label>
+        <label><input type="checkbox" id="fail">下次发送失败</label>
+        <button id="reset" type="button">重置示例</button>
+      </div>
+    </div>
+    <p id="lesson" role="status"></p>
+  </header>
+  <main class="desk" aria-label="校样批注演示">
+    <aside aria-labelledby="book">
+      <div class="book">
+        <h2 id="book">春季画册</h2>
+        <span>第三校</span>
+      </div>
+      <div class="columns"><h3>校样文件</h3><span>待处理</span></div>
+      <div id="files"></div>
+    </aside>
+    <section class="thread" aria-labelledby="title">
+      <header class="subject">
+        <h2 id="title"></h2>
+        <span id="summary"></span>
+      </header>
+      <p class="filler">轻松管理全部批注，让团队协作更高效</p>
+      <form id="publish">
+        <label for="draft" id="label">添加批注</label>
+        <div class="compose">
+          <input type="text" id="draft" maxlength="240" aria-describedby="scope feedback" autocomplete="off">
+          <button id="send" type="submit">发送批注</button>
+        </div>
+        <div class="foot">
+          <span id="scope">仅本项目成员可见</span>
+          <span id="feedback" role="status"></span>
+        </div>
+      </form>
+      <ol id="messages" aria-label="文件批注，最新在前"></ol>
+    </section>
+  </main>
+  <footer>
+    <p>在目录文件中试发一条批注，再切换文件。检查草稿、待处理数和错误归属。解决后可在原处撤销。</p>
+    <p>离线模拟，刷新即重置。所有版本共享内容和操作，不会真正发送。</p>
+  </footer>
+  <template id="file-row">
+    <button type="button" class="file" aria-controls="messages">
+      <span class="cover" aria-hidden="true"></span>
+      <span class="file-name"></span>
+      <span class="count"></span>
+    </button>
+  </template>
+  <template id="message">
+    <li>
+      <div class="copy">
+        <div class="byline"><span class="author"></span><span class="page"></span><span class="state"></span></div>
+        <p class="body"></p>
+      </div>
+      <button type="button" class="resolve"></button>
+    </li>
+  </template>
+</body>
+</html>

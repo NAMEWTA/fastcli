@@ -7,5 +7,7 @@
 - 运维、部署与恢复读取 `./ops/AGENTS.md`。
 - 本机环境、系统配置和诊断读取 `./system/AGENTS.md`。
 - 通用工具、剧本、Herdr 与资料修复读取 `./tools/AGENTS.md`。
+- 制作海报、复用系列风格和核对历史版本读取 `./offices/AGENTS.md`。
+- 每日认知拓展与目标学习读取 `./learning/AGENTS.md`。
 
 只进入与当前问题相关的分支。缺少某个领域时先核对安装范围，不自动创建业务记录。

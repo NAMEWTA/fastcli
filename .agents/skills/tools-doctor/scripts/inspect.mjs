@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const templates = fileURLToPath(new URL('../assets/navigation/', import.meta.url));
-const domains = new Set(['dev', 'home', 'ops', 'system', 'tools']);
+const domains = new Set(['dev', 'home', 'ops', 'system', 'tools', 'offices', 'learning']);
 const devEntries = ['changes', 'notes', 'deploy', 'archive', 'archive/changes/implemented',
   'archive/changes/rejected', 'project', 'context'];
 
@@ -56,12 +56,11 @@ function navigation(root, selected) {
 function inspect(root, requested) {
   if (!root || !path.isAbsolute(root) || !fs.lstatSync(root).isDirectory() ||
       requested.some(domain => !domains.has(domain))) {
-    throw new Error('用法: node inspect.mjs <项目根绝对路径> [dev home ops system tools]');
+    throw new Error('用法: node inspect.mjs <项目根绝对路径> [dev home ops system tools offices learning]');
   }
   const previous = [];
   for (const base of ['.agents', 'temp']) {
-    for (const domain of domains) {
-      if (domain === 'tools') continue;
+    for (const domain of ['dev', 'home', 'ops', 'system']) {
       const relative = base + '/' + domain;
       const info = probe(root, relative, true);
       if (info.state !== 'missing') previous.push({ path: relative, ...info });

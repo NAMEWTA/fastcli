@@ -15,8 +15,8 @@ description: 依据当前项目的技能、文档和代码创建 Markdown 场景
 | --- | --- |
 | 创建、修订、停用 | 按[编写与检查](references/authoring.md)核对已有方法，保存正文与必要的索引增量，回读后给路径、用途、调用示例、在途影响和缺口 |
 | 列出、查看 | 读统一索引，按需打开指定正文，说明适用场景、位置、状态和未核实项 |
-| 检查、预览 | 按[检查约定](references/authoring.md#只读检查)运行[只读工具](scripts/check-playbook.mjs)，再走查分支和现场前提。只报告差异 |
-| 执行、继续 | 按[执行与恢复](references/execution.md)绑定本次任务，按[阶段交接](references/composition.md)调用真实方法，交回结果、证据、限制和恢复点 |
+| 检查、预览 | 按[检查约定](references/authoring.md#只读检查)运行[只读工具](scripts/check-playbook.mjs)。默认查整份，只查当前阶段可用 `--section`，说明缺口、条件和未核实项 |
+| 执行、继续 | 按[执行与恢复](references/execution.md)找回原任务和回执。用 `--compare` 对照已留存的检查结果，按[阶段交接](references/composition.md)调用真实方法，交回结果、证据、限制和恢复点 |
 
 用户没有指定要按剧本执行时，不把普通开发、报告或系统维护自动改成剧本任务。持久化根与目录修复由 `tools-doctor` 处理。能力缺失时指出具体阶段，保留可继续部分。
 
@@ -25,6 +25,6 @@ description: 依据当前项目的技能、文档和代码创建 Markdown 场景
 以下两份剧本以已安装 dev 和 ops 技能的项目为例。
 
 1. [从 Issue 到交付](assets/examples/issue-to-delivery.md)从原始报告开始，分流需求和缺陷，按授权完成验收与交付。
-2. [定位并验证缺陷](assets/examples/debug.md)从具体症状开始，区分代码缺陷和运行环境问题，在原入口复验。
+2. [定位并验证缺陷](assets/examples/debug.md)从具体症状开始，区分只调查、修复和原入口复验。
 
 创建项目剧本时，按实际能力选用技能，在使用处点名。项目规则从 `playbooks/common/` 按需引用，执行到对应步骤再读。示例不会触发安装或扩大授权。

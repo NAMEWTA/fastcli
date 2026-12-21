@@ -11,10 +11,11 @@ for (const comparison of document.querySelectorAll("[data-case]")) {
     specimen.dataset.side = side;
     const headingId = `${caseId}-${side}-heading`;
     specimen.setAttribute("aria-labelledby", headingId);
-    specimen.innerHTML = `<div class="specimen-heading"><h3 id="${headingId}">${side === "before" ? "调整前" : "局部调整后"}</h3><span>内容与状态同步</span></div>`;
+    specimen.innerHTML = `<div class="specimen-heading"><h3 id="${headingId}">${side === "before" ? "调整前" : "调整后"}</h3></div>`;
     const sample = document.createElement("div");
     sample.className = `sample sample--${side}`;
     const content = template.content.cloneNode(true);
+    if (side === "after") content.querySelectorAll("[data-ornament]").forEach(element => element.remove());
     for (const element of content.querySelectorAll("[id]")) element.id += `-${side}`;
     for (const element of content.querySelectorAll("[name]")) element.name += `-${side}`;
     for (const attribute of ["for", "aria-describedby", "aria-labelledby", "aria-controls"]) {
@@ -104,17 +105,24 @@ function updatePreferences() {
 for (const input of all("[data-reminders]", "c4")) input.addEventListener("change", event => { reminders = event.target.checked; updatePreferences(); });
 for (const select of all("[data-frequency]", "c4")) select.addEventListener("change", event => { frequency = event.target.value; updatePreferences(); });
 
+// 窄屏时另一份样例会在当前控件上方变化。只补偿仍在视口内使用的控件。
+function keepPosition(control, update) {
+  const previous = control?.getBoundingClientRect();
+  const anchored = previous && previous.top >= 0 && previous.bottom <= innerHeight;
+  update();
+  if (anchored && document.activeElement === control) {
+    const shift = control.getBoundingClientRect().top - previous.top;
+    if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: "instant" });
+  }
+}
+
 // C5: keep the interaction target while comparing the visible drawing.
 document.getElementById("show-icon-guides").addEventListener("change", event => {
   document.getElementById("c5").classList.toggle("show-icon-guides", event.target.checked);
 });
 let previewOpen = false;
 for (const button of all('[data-action="preview"]', "c5")) {
-  button.addEventListener("click", () => {
-    // In a stacked comparison the mirrored panel above this control also
-    // expands. Keep the trigger the user just activated at its original height.
-    const previous = button.getBoundingClientRect();
-    const keepAnchor = document.activeElement === button && previous.top >= 0 && previous.bottom <= innerHeight;
+  button.addEventListener("click", () => keepPosition(button, () => {
     previewOpen = !previewOpen;
     for (const preview of all("[data-preview]", "c5")) preview.hidden = !previewOpen;
     for (const control of all('[data-action="preview"]', "c5")) {
@@ -122,11 +130,7 @@ for (const button of all('[data-action="preview"]', "c5")) {
       control.setAttribute("aria-expanded", String(previewOpen));
     }
     status("c5", previewOpen ? "已打开预览：3 份材料。再次激活同一按钮可关闭。" : "预览已关闭。两个版本已同步。");
-    if (keepAnchor) {
-      const shift = button.getBoundingClientRect().top - previous.top;
-      if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: "instant" });
-    }
-  });
+  }));
 }
 
 // C6: one cancellable local operation shared by both forms. Restore invalidates
@@ -136,11 +140,13 @@ let saveTimer;
 let operation = 0;
 let saving = false;
 function setFeedback(message, isError = false) {
-  for (const feedback of all("[data-save-feedback]", "c6")) {
-    feedback.textContent = message;
-    feedback.classList.toggle("is-error", isError);
-  }
-  status("c6", message);
+  keepPosition(document.querySelector("#c6 .sample :focus"), () => {
+    for (const feedback of all("[data-save-feedback]", "c6")) {
+      feedback.textContent = message;
+      feedback.classList.toggle("is-error", isError);
+    }
+    status("c6", message);
+  });
 }
 function setSaving(value) {
   saving = value;
@@ -205,7 +211,7 @@ document.getElementById("show-radius-guides").addEventListener("change", event =
   document.getElementById("c7").classList.toggle("show-radius-guides", event.target.checked);
 });
 document.querySelector('#c7 [data-side="after"] [data-inner-arc]').setAttribute("d", "M8 24A16 16 0 0 1 24 8");
-document.querySelector('#c7 [data-side="after"] [data-radius-values]').textContent = "外 R24 · 内缩 8 · 内 R16";
+document.querySelector('#c7 [data-side="after"] [data-radius-values]').textContent = "外 R24，内缩 8，内 R16";
 for (const button of all("[data-filter]", "c7")) {
   button.addEventListener("click", event => {
     const recent = event.currentTarget.dataset.filter === "recent";
@@ -232,5 +238,74 @@ for (const input of all("[data-file-search]", "c8")) {
       side.querySelector("[data-empty-result]").hidden = matches !== 0;
     }
     status("c8", normalized ? `找到 ${matches} 份匹配文档。两个版本已同步。` : "显示全部 2 份文档。搜索会同步作用于两边。");
+  });
+}
+
+// C9 两份视图共用一份队列。刷新只替换已返回的数据，筛选条件始终取当前值。
+const queue = { records: "pending", pendingOnly: false, phase: "idle" };
+// 两边内容同步，只设一处实时播报。
+document.querySelector("#queue-notice-after").setAttribute("role", "status");
+
+function renderQueue() {
+  const active = document.querySelector("#c9 .sample :focus");
+  keepPosition(active, () => {
+    const busy = queue.phase === "loading";
+    const failed = queue.phase === "error";
+    const empty = queue.records === "empty";
+    for (const view of all(".review-queue", "c9")) {
+      const list = view.querySelector(".queue-files");
+      view.querySelector("[data-pending-only]").checked = queue.pendingOnly;
+      view.querySelector("[data-refresh]").setAttribute("aria-disabled", String(busy));
+      view.querySelector("[data-refresh-label]").textContent = busy ? "刷新中" : failed ? "重试" : "刷新";
+      list.setAttribute("aria-busy", String(busy));
+      for (const [index, row] of [...list.children].entries()) {
+        const pending = index === 0 && queue.records === "pending";
+        row.querySelector("[data-review-state]").textContent = pending ? "待复核" : "已复核";
+        row.hidden = empty || (queue.pendingOnly && !pending);
+      }
+      const count = list.querySelectorAll("li:not([hidden])").length;
+      list.hidden = count === 0;
+      const hint = view.querySelector("[data-queue-empty]");
+      hint.hidden = count !== 0;
+      hint.textContent = count ? "" : empty ? "暂无文件。" : "没有待复核的文件。取消筛选可查看全部文件。";
+      const notice = view.querySelector("[data-queue-notice]");
+      notice.classList.toggle("is-error", failed);
+      if (busy) notice.textContent = "正在刷新，仍显示上次结果。";
+      else if (failed) notice.textContent = "刷新失败，仍显示上次结果。";
+      else if (queue.phase === "done") notice.textContent = count ? `已刷新，共 ${count} 份文件。` : "已刷新。";
+      else notice.textContent = count ? `共 ${count} 份文件。` : "";
+    }
+  });
+}
+for (const input of all("[data-pending-only]", "c9")) {
+  input.addEventListener("change", () => {
+    queue.pendingOnly = input.checked;
+    if (queue.phase === "done") queue.phase = "idle";
+    renderQueue();
+  });
+}
+for (const button of all("[data-refresh]", "c9")) {
+  button.addEventListener("click", () => {
+    if (queue.phase === "loading") return;
+    const next = document.getElementById("queue-outcome").value;
+    queue.phase = "loading";
+    renderQueue();
+    setTimeout(() => {
+      if (next !== "error") queue.records = next;
+      queue.phase = next === "error" ? "error" : "done";
+      renderQueue();
+    }, 800);
+  });
+}
+renderQueue();
+
+// C10 两个视图显示同一次生成的结果。只播报一次，保留当前按钮的焦点。
+const codeAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+for (const button of all("[data-generate]", "c10")) {
+  button.addEventListener("click", () => {
+    const bytes = crypto.getRandomValues(new Uint8Array(6));
+    const code = Array.from(bytes, byte => codeAlphabet[byte % codeAlphabet.length]).join("");
+    for (const field of all("[data-code]", "c10")) field.value = code;
+    status("c10", `已生成随机码 ${code}`);
   });
 }

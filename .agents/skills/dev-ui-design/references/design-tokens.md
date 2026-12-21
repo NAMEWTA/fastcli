@@ -1,18 +1,55 @@
-# 语义角色与 CSS 映射
+# 按用途命名设计变量
 
-提取现有规则时，从一个正在使用的组件逆向追踪。以项目真实命名填写“角色 → token 或 theme key → 各支持主题下的解析值 → 组件/状态/源码”。注明证据类型和作用域。以下示例只演示映射方式。
+从渲染元素反查，记录角色、变量或 theme key、各主题解析值、组件状态和源码位置。提取用项目原名，新建按[极简预设](minimal-style.md)补实际缺口。
 
-| 角色 | 可能的代码映射 | 到哪里验证 |
-| --- | --- | --- |
-| 主文字、次文字 | Text/Primary → `--text-primary` → 主题中的原始值 | 标题、表格行及弹层文字，核对所在表面的实际对比度 |
-| 支持的表面、边界、浮层 | Surface/Panel、Border/Focus、Overlay/Scrim | 打开的对话框、焦点、遮罩。透明度写入遮罩颜色，保留子内容清晰度 |
-| 核心操作、错误、选中 | Action/Primary、Status/Error 等用途别名 | 真实保存按钮和校验失败状态，一并核对可读名称与状态文字 |
-| 阅读层级 | 页面标题、正文、辅助信息、按钮的命名文本样式 | family、加载字重、字号、行高与实际中英文换行 |
-| 密度与圆角 | 行内间隔、组间隔、容器内边距、控件圆角 | 同类行或表单在各视口的实测间隙、控件热区和容器边缘 |
-| 状态过渡 | 进入、退出、位置变化等语义映射 | 引用[动效方法](motion.md)，检查 CSS 与 JS 是否读取同一来源 |
+| 角色 | 核对位置 |
+| --- | --- |
+| 主次文字、表面、边界、遮罩 | 对照标题、表格与弹层的真实背景。遮罩单独给透明度，保持子内容清晰。 |
+| 操作、选中、焦点、错误 | 正常和失败时检查前景、背景、名称和状态。 |
+| 字体、密度、圆角 | 检查中英文实渲、行距、槽位、热区和内外边缘。 |
+| 进入、退出、重排 | CSS 和 JS 共用[动效参数](motion.md)。 |
 
-若项目已有原始值层，语义层引用适当别名，再由组件读取语义层。两处色值相同却可能分别表达危险和品牌，合并前核实未来是否应一起变化。主题通过已有作用域重新映射语义角色。需要组件专属变体时再增加一级。提取出已有调色板并不要求给每个新页面使用所有色阶。
+## 按用途命名，按调用方迁移
 
-例如，项目已有 `--ink-muted`，任务列表与详情都用它表示次文字。记录两个调用方、当前主题的值和背景。若仅列表的禁用态不可读，先查列表是否给整行叠了 opacity，再决定修复作用域。避免为一次局部失误更换全项目的 `--ink-muted`。
+哪些组件应该一起变？原始色板可用 `--purple-600`，按钮读 `--action-primary-bg`、`--action-primary-fg`，焦点读 `--focus-ring`。即使同色，也可分别换主题。避免 `--purple-button` 或 `--color-1`。只在组件有独立变体时加一层。
 
-建立新项目时按[极简预设](minimal-style.md)给本次需要的角色定值，沿用相同角色直到真实内容表明需区分普通和紧凑密度。提取规范与运行值冲突时写明实际来源、例外与修正位置。
+若列表和详情都读 `--ink-muted`，仅列表禁用态太淡，先查整行 opacity。迁移前找齐 CSS 覆盖、脚本写入、主题和预览。按用途切换，复验各主题的选中、禁用、失败、焦点与布局。无调用再删旧键，导出物从同一来源再生。
+
+## 复核队列示例
+
+```css
+:root {
+  --text-primary: #181818;
+  --text-secondary: #545c65;
+  --surface-content: #fff;
+  --action-primary-bg: #245b9b;
+  --action-primary-fg: #fff;
+  --focus-ring: #245b9b;
+  --font-ui: Geist, system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --type-title: 1.125rem;
+  --type-body: 1rem;
+  --type-support: .875rem;
+  --gap-related: .5rem;
+  --gap-section: 1.5rem;
+}
+[data-theme="dark"] {
+  --text-primary: #f0f2f5;
+  --text-secondary: #bec5ce;
+  --surface-content: #1e232a;
+  --action-primary-bg: #a4c8f5;
+  --action-primary-fg: #152d48;
+  --focus-ring: #a4c8f5;
+}
+.queue {
+  display: grid;
+  gap: var(--gap-section);
+  color: var(--text-primary);
+  background: var(--surface-content);
+  font: 400 var(--type-body)/1.6 var(--font-ui);
+}
+.queue h2 { font-size: var(--type-title); line-height: 1.5; font-weight: 400; }
+.queue .owner { color: var(--text-secondary); font-size: var(--type-support); }
+.queue .actions { display: flex; flex-wrap: wrap; gap: var(--gap-related); }
+.queue .primary { font: inherit; color: var(--action-primary-fg); background: var(--action-primary-bg); }
+.queue :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+```
