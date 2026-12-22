@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多色光晕</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="mp-stage">
+<!-- @part glow-effect -->
+<div class="mp-glow-effect">
+  <div class="halo">
+    <div class="light" aria-hidden="true"><i></i></div>
+    <button class="hold" type="button" aria-label="暂停光晕" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10Z"/></svg><span>柔光</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l11 7-11 7Z"/></svg></button>
+  </div>
+  <div class="modes">
+    <button type="button" data-mode="rotate">旋转</button>
+    <button type="button" data-mode="pulse">脉冲</button>
+    <button type="button" data-mode="breathe">呼吸</button>
+    <button type="button" data-mode="colorShift">换色</button>
+    <button type="button" data-mode="flowHorizontal">横移</button>
+    <button type="button" data-mode="static">静止</button>
+  </div>
+</div>
+<!-- @end -->
+</main>
+<footer class="mp-tools"><button type="button">重播</button><button type="button" aria-pressed="false">慢速演示</button></footer>
+</body>
+</html>

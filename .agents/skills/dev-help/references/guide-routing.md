@@ -135,4 +135,4 @@ $dev-workflow 我要离开一会儿。一直做，直到迁移检查显示旧调
 
 ## 从旧会话继续工作
 
-“上周这个功能做到哪了”交给 `dev-recall`，按主题核对会话、代码和共享记录。“接着上次未完成的任务做”交给 `dev-handoff`。“复盘这次遗漏了哪个检查”由 `dev-reflect` 查原始事件；需要让同类错误在工程上无法重演时使用 `dev-guardrails`。只询问当前项目的会话文件位置时，直接读 `dev-session-history`。
+“上周这个功能做到哪了”交给 `dev-recall`，按主题核对会话、代码和共享记录。“接着上次未完成的任务做”交给 `dev-handoff`。“复盘这次遗漏了哪个检查”由 `dev-reflect` 查原始事件。“刚发现这个错误，能否更早防住”由 `dev-guardrails` 评估。只询问当前项目的会话文件位置时，直接读 `dev-session-history`。

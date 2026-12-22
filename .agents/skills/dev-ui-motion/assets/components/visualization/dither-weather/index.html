@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>抖色点阵天气卡</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="dw-demo">
+    <div class="dw-frame">
+      <!-- @part hourly-weather -->
+      <section class="dw-card" lang="en" aria-label="Hourly forecast">
+        <header><strong>Kyoto, JP</strong><span class="dw-condition"></span></header>
+        <!-- @part weather-scene -->
+        <canvas class="dw-sky" aria-hidden="true"></canvas>
+        <!-- @end -->
+        <div class="dw-now">
+          <button class="dw-unit" type="button">
+            <!-- @part dot-temperature -->
+            <canvas class="dw-digits" aria-hidden="true"></canvas>
+            <!-- @end -->
+            <span>°C</span>
+          </button>
+          <div aria-live="polite" aria-atomic="true">
+            <span class="dw-range"></span><span class="dw-precip"></span>
+            <span class="dw-summary"></span>
+          </div>
+        </div>
+        <dl>
+          <div><dt>Humidity</dt><dd>54%</dd></div>
+          <div><dt>Wind</dt><dd>12 km/h</dd></div>
+          <div><dt>UV index</dt><dd>6</dd></div>
+        </dl>
+        <div class="dw-heading"><span>Hourly</span><button type="button" class="dw-live">Back to live</button></div>
+        <div role="group" class="dw-hours" aria-label="Select time"></div>
+      </section>
+      <!-- @end -->
+    </div>
+  </main>
+  <footer class="dw-tools">
+    <button type="button" data-speed>实用节奏</button>
+    <button type="button" data-replay>原片回放</button>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "terms": {
+    "登录": ["登入", "登陆"],
+    "退出登录": ["登出"],
+    "工作区": ["工作空间"],
+    "sign in": ["log in", "login", "log-in", "logon", "log on", "signin"],
+    "sign out": ["log out", "logout", "log-out", "signout"],
+    "signed in": ["logged in"],
+    "email": ["e-mail"],
+    "workspace": ["work space"]
+  },
+  "names": ["青禾", "Q4", "Smart Inbox", "Pro", "GitHub"],
+  "ignore": ["src/legal/**", "src/brand/approved/**", "**/*.generated.*"]
+}

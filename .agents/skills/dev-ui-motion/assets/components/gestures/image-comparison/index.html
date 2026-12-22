@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拖动对比图</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="mp-stage">
+<!-- @part image-comparison -->
+<div class="mp-image-comparison">
+  <div class="frame">
+    <svg class="art" viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#ffc392"/><g><circle cx="267" cy="80" r="43" fill="#faf5ce"/><path d="M0 126 63 99 87 104 189 52 233 103 249 100 320 142 400 92V250H0Z" fill="#ea7645"/><path d="M0 83Q88 134 143 132T255 142Q289 150 400 111V250H0" fill="#b64136"/><path d="M0 153Q94 133 223 165T400 137V250H0" fill="#42223c"/><path d="M252 159C135 172 242 178 156 192S55 220 20 250H170C115 227 130 212 195 195S161 173 252 159" fill="#ffc392"/><path d="m60 71 6-1 5 5 7-6 6 1m35-33 7 1 4 4 5-5 7-1m-52 17 4 1 4 3 4-4 5-1" stroke="#42223c" stroke-width="2" fill="none"/></g></svg>
+    <div class="before"><svg class="art" viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#ffc392"/><g><circle cx="267" cy="80" r="43" fill="#faf5ce"/><path d="M0 126 63 99 87 104 189 52 233 103 249 100 320 142 400 92V250H0Z" fill="#ea7645"/><path d="M0 83Q88 134 143 132T255 142Q289 150 400 111V250H0" fill="#b64136"/><path d="M0 153Q94 133 223 165T400 137V250H0" fill="#42223c"/><path d="M252 159C135 172 242 178 156 192S55 220 20 250H170C115 227 130 212 195 195S161 173 252 159" fill="#ffc392"/><path d="m60 71 6-1 5 5 7-6 6 1m35-33 7 1 4 4 5-5 7-1m-52 17 4 1 4 3 4-4 5-1" stroke="#42223c" stroke-width="2" fill="none"/></g></svg></div>
+    <b>原片</b><b>调色</b>
+    <div class="grip"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></div>
+  </div>
+  <input type="range" min="0" max="100" value="50" aria-label="黑白原片占比，右侧为彩色">
+</div>
+<!-- @end -->
+</main>
+<footer class="mp-tools"><button type="button">重播</button><button type="button" aria-pressed="false">慢速演示</button></footer>
+</body>
+</html>

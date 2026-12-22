@@ -1,0 +1,89 @@
+/* @part pixel-tank */
+.pw-tank { display: block; width: 100%; aspect-ratio: 9/10 }
+/* @end */
+/* @part fish-jump */
+.pw-fish { display: block; width: 100%; aspect-ratio: 9/10; pointer-events: none; image-rendering: pixelated }
+/* @end */
+/* @part water-tracker */
+.pw-card {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: var(--pw-width, min(100%,480px));
+  border-radius: 10% / 9%;
+  overflow: hidden;
+  background: #f4d640;
+  color: #0a1c50;
+  font-family: "Segoe UI",system-ui,sans-serif;
+  box-shadow: 0 1px 3px #452a0520, 0 14px 18px -13px #472d0b56, 0 32px 46px -25px #482f0454;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pw-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px #fff8; pointer-events: none }
+.pw-card .pw-fish { position: absolute; inset: 0 }
+.pw-card .pw-tank { touch-action: pan-y; cursor: grab }
+.pw-card .pw-tank:active { cursor: grabbing }
+.pw-card output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.pw-controls {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  top: 7.1%;
+  left: 7%;
+  right: 6.2%;
+  gap: 2.4cqw;
+  letter-spacing: -.026em;
+}
+.pw-controls strong { display: block; font-size: 6.18cqw; font-weight: 900; letter-spacing: -.052em; line-height: 1.12 }
+.pw-controls div { margin-right: auto }
+.pw-controls span { display: block; color: #504327; margin-top: 1.3cqw; font: 700 3.82cqw/1.2 "Segoe UI",system-ui,sans-serif }
+.pw-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.1cqw;
+  padding: 0;
+  height: 13.4cqw;
+  width: 37.9cqw;
+  cursor: pointer;
+  color: white;
+  background: #0a1c50;
+  border-radius: 99px;
+  border: 0;
+  font: 850 5.1cqw/1 "Segoe UI",system-ui,sans-serif;
+  box-shadow: 0 1.6cqw 2.6cqw -1.1cqw #10194077;
+  touch-action: manipulation;
+  transition: transform .15s ease-out;
+}
+.pw-controls .pw-undo { color: inherit; width: 13.4cqw; background: #e5bf1c; box-shadow: none }
+.pw-controls svg { width: 4.7cqw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+.pw-controls button[aria-disabled=true] { cursor: default }
+.pw-controls button:focus-visible { outline: 2px solid #152051; outline-offset: 3px }
+.pw-controls button:active:not([aria-disabled=true]) { transform: scale(.94) }
+@media (prefers-reduced-motion: reduce) {
+  .pw-controls button { transition: none }
+  .pw-controls button:active:not([aria-disabled=true]) { transform: none }
+  .pw-card .pw-tank { cursor: auto }
+}
+/* @end */
+
+body { margin: 0; background: #f0ecda }
+.pw-demo { min-height: 100cqh; display: grid; place-items: center; overflow: hidden; background: #f0ecda }
+.pw-demo:has(+ .pw-tools:not([hidden])) { min-height: calc(100cqh - 56px) }
+.pw-tools:not([hidden]) { display: flex; height: 56px; gap: 10px; justify-content: center; align-items: start; background: #f0ecda }
+.pw-tools button {
+  padding: 9px 16px; border: 1px solid #0002; border-radius: 24px; font: 14px/1.25 system-ui,sans-serif;
+  background: #fff9; color: #191919; cursor: pointer;
+}
+.pw-tools button:is(:hover,[aria-pressed=true]) { background: #15203b; color: white }
+.pw-demo { grid-template-columns: 100%; --pw-width: min(80.4cqh,80.4cqw,650px) }
+.pw-demo:has(+ .pw-tools:not([hidden])) { --pw-width: min(88cqw, calc(81cqh - 52px), 560px) }
+@media (max-width: 500px) {
+  .pw-demo { --pw-width: min(90cqw,83cqh) }
+}
+@container (width < 310px) {
+  .pw-controls { left: 5.8%; right: 5%; gap: 2cqw }
+  .pw-controls button { height: 16cqw }
+  .pw-controls .pw-undo { width: 16cqw }
+  .pw-controls span { font-size: 4.25cqw }
+}

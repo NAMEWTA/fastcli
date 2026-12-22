@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共享元素详情弹窗</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="mp-stage">
+<!-- @part morphing-dialog -->
+<div class="mp-morphing-dialog">
+  <div class="sheet">
+    <svg class="art" viewBox="0 0 400 250" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="#211f40"/><g transform="translate(400) scale(-1 1)"><circle cx="225" cy="107" r="43" fill="#faefce"/><path d="M0 126 63 99 87 104 189 52 233 103 249 100 320 142 400 92V250H0Z" fill="#64618a"/><path d="M0 83Q88 134 143 132T255 142Q289 150 400 111V250H0" fill="#4a406b"/><path d="M0 153Q94 133 223 165T400 137V250H0" fill="#13152e"/><path d="M252 159C135 172 242 178 156 192S55 220 20 250H170C115 227 130 212 195 195S161 173 252 159" fill="#211f40"/><path d="m60 71 6-1 5 5 7-6 6 1m35-33 7 1 4 4 5-5 7-1m-52 17 4 1 4 3 4-4 5-1" stroke="#13152e" stroke-width="2" fill="none"/></g></svg>
+    <strong>山谷夜曲</strong>
+    <small>野外录音集 · 第 3 期</small>
+    <button type="button" class="launch" aria-expanded="false" aria-haspopup="dialog" aria-label="查看山谷夜曲"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></svg></button>
+    <section role="dialog" aria-label="山谷夜曲，野外录音集第 3 期" inert>
+      <p>从山脚的溪流到入夜的松林，沿一条小路收录了六段夏夜的声音。</p>
+      <button type="button" class="close" aria-label="关闭详情"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </section>
+  </div>
+</div>
+<!-- @end -->
+</main>
+<footer class="mp-tools"><button type="button">重播</button><button type="button" aria-pressed="false">慢速演示</button></footer>
+</body>
+</html>

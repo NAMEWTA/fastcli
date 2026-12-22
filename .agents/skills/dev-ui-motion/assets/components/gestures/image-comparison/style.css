@@ -1,0 +1,33 @@
+body { margin:0; background:#f6ede5; }
+.mp-stage { position:absolute; inset:0; display:grid; place-items:center; container-type:size; background:#f6ede5; overflow:hidden; }
+body:has(.mp-tools:not([hidden])) .mp-stage { bottom:56px; }
+.mp-tools:not([hidden]) { position:fixed; inset:auto 0 0; height:56px; display:flex; align-items:center; justify-content:center; gap:8px; background:white; }
+.mp-tools button { font:14px system-ui; background:#f0f1f3; color:#24252a; border:0; border-radius:9px; padding:10px 18px; cursor:pointer; }
+.mp-tools [aria-pressed=true] { background:#222; color:white; }
+/* @part image-comparison */
+.mp-image-comparison {
+  position:relative;
+  color:#202127;
+  font:400 clamp(10px,min(3.6cqw,5.35cqh),24px)/1.45 system-ui, "Microsoft YaHei", sans-serif;
+  &, & * { box-sizing:border-box; }
+  & button, & input { color:inherit; font:inherit; }
+  & button { display:inline-flex; align-items:center; justify-content:center; border:0; background:none; padding:0; cursor:pointer; }
+  & button:disabled { cursor:default; }
+  & :focus-visible { outline:2px solid #4689ff; outline-offset:3px; }
+  & svg { display:block; flex:none; }
+  & svg:not(.art) { width:1.25em; height:1.25em; }
+  width:min(22em,90cqw); --split:50%;
+  & .frame { position:relative; overflow:hidden; border-radius:1em; }
+  & .art { width:100%; }
+  & .before { position:absolute; inset:0; filter:grayscale(1); clip-path:inset(0 calc(100% - var(--split)) 0 0); }
+  & b { position:absolute; top:1em; left:1em; color:white; padding:.3em .7em; border-radius:2em; background:#1d142e99; font-size:.78em; font-weight:500; }
+  & b+b { left:auto; right:1em; }
+  & .grip { position:absolute; inset:0 auto 0 var(--split); width:2px; background:white; }
+  & span { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; background:white; width:2.7em; height:2.7em; border-radius:50%; box-shadow:0 .15em .8em #211b3944; }
+  & input { cursor:ew-resize; margin:0; opacity:0; position:absolute; inset:0; width:100%; height:100%; touch-action:pan-y; }
+  &:has(input:focus-visible) span { outline:3px solid #5b7dff; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mp-image-comparison, .mp-image-comparison * { animation:none !important; transition:none !important; }
+}
+/* @end */

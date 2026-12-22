@@ -1,6 +1,6 @@
 ---
 name: dev-ui-design
-description: 设计、审计或精修产品页面与组件，从现有 UI 提取设计规范。适用于去掉 AI 味、按参考图或录屏改界面、突出当前任务、调整信息密度与对齐、补齐缺位和交互状态、排查布局跳动、焦点与中文输入误提交。完整可交互确认原型交给 dev-prototype。
+description: 设计、审计或精修产品页面与组件，从现有 UI 提取设计规范。适用于去掉 AI 味、按参考图或录屏改界面、调整信息密度与对齐、补齐缺位和交互状态、排查布局跳动、焦点与中文输入误提交。也用于界面微文案与 UX writing、中英术语统一、按钮和链接命名、改写报错、空状态、Toast、删除确认及 Agent 工具审批。完整可交互确认原型交给 dev-prototype。
 ---
 
 # 项目 UI 设计与优化
@@ -12,6 +12,8 @@ description: 设计、审计或精修产品页面与组件，从现有 UI 提取
 | 请求 | 做到哪里 |
 | --- | --- |
 | 提取规范 | 按[设计系统](references/design-system.md)从组件追到[变量与主题](references/design-tokens.md)，交付实际值、调用方、推断和缺口。 |
+| 写或审查界面文案、术语表、国际化词条 | 按[界面文案](references/ux-writing.md)核实后果，按角色给出改稿和例外。复查运行页、可访问名称与长译文。 |
+| 设计 AI 助手的等待、工具调用和人工审批 | 按[工具调用与审批](references/product-ui.md#工具调用与审批)区分提议、授权与执行。逐项核对用户可见的进度、决定与结果。 |
 | 审计或精修 | 在相同数据和窗口下复现症状，按[精修方法](references/visual-refinement.md)定位。只审计时交付[问题与建议](assets/ui-audit.md)。要求修复时改对应调用方或共享组件并复验。 |
 | 设计页面、组件或局部预览 | 按[产品任务](references/product-ui.md)选容器和状态，营销页改读[落地页](references/landing-page-guide.md)。用[设计记录](assets/design.md)说明关键取舍与验收条件。 |
 

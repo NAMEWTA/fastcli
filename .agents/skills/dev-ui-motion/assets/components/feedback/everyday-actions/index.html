@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日常微交互 · 36 个动作</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="mx-demo">
+    <div class="mx-sheet">
+      <header class="mx-top">
+        <strong>日常微交互</strong>
+        <small>36 个动作 · 本地模拟</small>
+        <div class="mx-tools">
+          <button type="button" data-replay>↻ 原片回放</button>
+          <button type="button" data-speed aria-pressed="false">实用节奏</button>
+        </div>
+      </header>
+      <div class="mx-board">
+        <div class="mx-cell">
+          <!-- @part orbit-pair -->
+          <div class="mx" data-mx="orbit-pair"><svg aria-hidden="true"></svg><button type="button" aria-label="播放双星轨道"></button></div>
+          <!-- @end -->
+          <span>双星轨道</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part stretch-switch -->
+          <div class="mx" data-mx="stretch-switch"><svg aria-hidden="true"></svg><button type="button" aria-label="拉伸开关" role="switch"></button></div>
+          <!-- @end -->
+          <span>拉伸开关</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part like-burst -->
+          <div class="mx" data-mx="like-burst"><svg aria-hidden="true"></svg><button type="button" aria-label="点赞"></button></div>
+          <!-- @end -->
+          <span>点赞</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part play-pause -->
+          <div class="mx" data-mx="play-pause"><svg aria-hidden="true"></svg><button type="button" aria-label="播放暂停"></button></div>
+          <!-- @end -->
+          <span>播放暂停</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part check-mark -->
+          <div class="mx" data-mx="check-mark"><svg aria-hidden="true"></svg><input type="checkbox" aria-label="记住选择"></div>
+          <!-- @end -->
+          <span>记住选择</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part dash-ring -->
+          <div class="mx" data-mx="dash-ring"><svg aria-hidden="true"></svg><button type="button" aria-label="播放虚线圆环"></button></div>
+          <!-- @end -->
+          <span>虚线圆环</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part send-arrow -->
+          <div class="mx" data-mx="send-arrow"><svg aria-hidden="true"></svg><button type="button" aria-label="发送"></button></div>
+          <!-- @end -->
+          <span>发送</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part segment-glide -->
+          <div class="mx" data-mx="segment-glide"><svg aria-hidden="true"></svg><button type="button" aria-label="列表"></button><button type="button" aria-label="网格"></button></div>
+          <!-- @end -->
+          <span>分段选择</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part bookmark-fill -->
+          <div class="mx" data-mx="bookmark-fill"><svg aria-hidden="true"></svg><button type="button" aria-label="书签"></button></div>
+          <!-- @end -->
+          <span>书签</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part search-expand -->
+          <div class="mx" data-mx="search-expand"><svg aria-hidden="true"></svg><button type="button" aria-label="展开搜索"></button><input type="search" hidden aria-label="搜索词" autocomplete="off"></div>
+          <!-- @end -->
+          <span>展开搜索</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part submit-ring -->
+          <div class="mx" data-mx="submit-ring"><svg aria-hidden="true"></svg><button type="button" aria-label="提交"></button></div>
+          <!-- @end -->
+          <span>提交</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part menu-cross -->
+          <div class="mx" data-mx="menu-cross"><svg aria-hidden="true"></svg><button type="button" aria-label="菜单"></button></div>
+          <!-- @end -->
+          <span>菜单</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part copy-roll -->
+          <div class="mx" data-mx="copy-roll"><svg aria-hidden="true"></svg><button type="button" aria-label="复制"></button></div>
+          <!-- @end -->
+          <span>复制</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part track-slider -->
+          <div class="mx" data-mx="track-slider"><svg aria-hidden="true"></svg><input type="range" aria-label="水平滑块" min="0" max="100" value="68"></div>
+          <!-- @end -->
+          <span>水平滑块</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part sun-moon -->
+          <div class="mx" data-mx="sun-moon"><svg aria-hidden="true"></svg><button type="button" aria-label="深色模式"></button></div>
+          <!-- @end -->
+          <span>深色模式</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part wire-cube -->
+          <div class="mx" data-mx="wire-cube"><svg aria-hidden="true"></svg><button type="button" aria-label="播放线框立方体"></button></div>
+          <!-- @end -->
+          <span>线框立方体</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part cart-drop -->
+          <div class="mx" data-mx="cart-drop"><svg aria-hidden="true"></svg><button type="button" aria-label="加入购物车"></button></div>
+          <!-- @end -->
+          <span>加入购物车</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part follow-tick -->
+          <div class="mx" data-mx="follow-tick"><svg aria-hidden="true"></svg><button type="button" aria-label="关注"></button></div>
+          <!-- @end -->
+          <span>关注</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part pendulum -->
+          <div class="mx" data-mx="pendulum"><svg aria-hidden="true"></svg><button type="button" aria-label="播放摆锤"></button></div>
+          <!-- @end -->
+          <span>摆锤</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part download-ring -->
+          <div class="mx" data-mx="download-ring"><svg aria-hidden="true"></svg><button type="button" aria-label="下载"></button></div>
+          <!-- @end -->
+          <span>下载</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part twist-lines -->
+          <div class="mx" data-mx="twist-lines"><svg aria-hidden="true"></svg><button type="button" aria-label="播放扭转线束"></button></div>
+          <!-- @end -->
+          <span>扭转线束</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part favorite-star -->
+          <div class="mx" data-mx="favorite-star"><svg aria-hidden="true"></svg><button type="button" aria-label="收藏"></button></div>
+          <!-- @end -->
+          <span>收藏</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part dot-ring -->
+          <div class="mx" data-mx="dot-ring"><svg aria-hidden="true"></svg><button type="button" aria-label="播放点状环"></button></div>
+          <!-- @end -->
+          <span>点状环</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part mute-wave -->
+          <div class="mx" data-mx="mute-wave"><svg aria-hidden="true"></svg><button type="button" aria-label="静音"></button></div>
+          <!-- @end -->
+          <span>静音</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part count-stepper -->
+          <div class="mx" data-mx="count-stepper"><svg aria-hidden="true"></svg><button type="button" aria-label="减少数量"></button><button type="button" aria-label="增加数量"></button></div>
+          <!-- @end -->
+          <span>数量步进</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part page-dots -->
+          <div class="mx" data-mx="page-dots"><svg aria-hidden="true"></svg><button type="button" aria-label="第 1 页"></button><button type="button" aria-label="第 2 页"></button><button type="button" aria-label="第 3 页"></button><button type="button" aria-label="第 4 页"></button></div>
+          <!-- @end -->
+          <span>分页指示</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part star-trace -->
+          <div class="mx" data-mx="star-trace"><svg aria-hidden="true"></svg><button type="button" aria-label="播放星形描边"></button></div>
+          <!-- @end -->
+          <span>星形描边</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part bell-notify -->
+          <div class="mx" data-mx="bell-notify"><svg aria-hidden="true"></svg><button type="button" aria-label="消息提醒"></button></div>
+          <!-- @end -->
+          <span>消息提醒</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part refresh-turn -->
+          <div class="mx" data-mx="refresh-turn"><svg aria-hidden="true"></svg><button type="button" aria-label="刷新"></button></div>
+          <!-- @end -->
+          <span>刷新</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part hinge-lock -->
+          <div class="mx" data-mx="hinge-lock"><svg aria-hidden="true"></svg><button type="button" aria-label="解锁"></button></div>
+          <!-- @end -->
+          <span>解锁</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part dot-grid -->
+          <div class="mx" data-mx="dot-grid"><svg aria-hidden="true"></svg><button type="button" aria-label="播放九点波纹"></button></div>
+          <!-- @end -->
+          <span>九点波纹</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part add-check -->
+          <div class="mx" data-mx="add-check"><svg aria-hidden="true"></svg><button type="button" aria-label="添加"></button></div>
+          <!-- @end -->
+          <span>添加</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part constellation -->
+          <div class="mx" data-mx="constellation"><svg aria-hidden="true"></svg><button type="button" aria-label="播放星座"></button></div>
+          <!-- @end -->
+          <span>星座</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part pin-lift -->
+          <div class="mx" data-mx="pin-lift"><svg aria-hidden="true"></svg><button type="button" aria-label="置顶"></button></div>
+          <!-- @end -->
+          <span>置顶</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part thumb-plus -->
+          <div class="mx" data-mx="thumb-plus"><svg aria-hidden="true"></svg><button type="button" aria-label="赞同"></button></div>
+          <!-- @end -->
+          <span>赞同</span>
+        </div>
+        <div class="mx-cell">
+          <!-- @part square-trace -->
+          <div class="mx" data-mx="square-trace"><svg aria-hidden="true"></svg><button type="button" aria-label="播放方框描边"></button></div>
+          <!-- @end -->
+          <span>方框描边</span>
+        </div>
+      </div>
+      <div class="mx-foot"><span>本地模拟 · 不执行真实请求</span><span>操作任一控件可接管回放</span></div>
+    </div>
+  </main>
+</body>
+</html>

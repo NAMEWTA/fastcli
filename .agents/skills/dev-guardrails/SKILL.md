@@ -1,6 +1,6 @@
 ---
 name: dev-guardrails
-description: 审计和精简 AGENTS.md、规则与技能指令，判断哪些可以用检查替代。用户纠正工程错误或规则反复失效时，以真实违规核实类型、接口、状态所有权、lint 或 CI 防护。也用于工程原则、TypeScript 规则与注释策略审查。
+description: 用户纠正错误，或 Agent 在实施、审查、验证中主动发现问题时，按 Shift Left 原则评估如何在更早环节防止复发，首次发现也适用。审计和精简 AGENTS.md、规则与技能指令，判断哪些可由工程约束替代。也用于工程原则、TypeScript 规则与注释策略审查。具体故障诊断由 dev-debug 负责。
 ---
 
 # 让工程约束落在真实结构上
@@ -9,7 +9,9 @@ description: 审计和精简 AGENTS.md、规则与技能指令，判断哪些可
 
 从已有文档查冗余时，读[智能体指令审计](references/instruction-audit.md)，逐条核对执行证据和保留理由。只要求建议就只读盘点，不改代码或指令。
 
-收到纠正时，先核对问题和证据，再按[重复纠正治理](references/recurring-corrections.md)评估是否需要持久机制。具体缺陷由 `dev-debug` 解决，`dev-reflect` 提供改进候选，长期错误经验由 `dev-archive` 保存。
+用户纠正或自己发现问题时，在当前任务中按 [Shift Left 防错方法](references/recurring-corrections.md)核实根因，找出最早能消除或拦截同类错误的位置。首次发现就评估。已有保护足够时复用证据，说明为何无需另加规则。
+
+已有 `dev-debug` 的诊断或 `dev-reflect` 的复盘发现时直接沿用。把防错选择、验证结果与缺口交回原任务。长期错误经验由 `dev-archive` 保存。
 
 用原则名称引导智能体、查看全部 24 条原则的分组与实际提示示例，见`dev-help`（原则使用指南）。指南按名称指向本技能维护的完整规则；说明规则实际改变了哪个决定，不只报名称。
 
@@ -19,7 +21,7 @@ description: 审计和精简 AGENTS.md、规则与技能指令，判断哪些可
 2. **选择相关原则。** 围绕保护对象从下表读取完整方法，说明它改变了哪个选择、依据是什么。下表是实现约束时的资料导航，不要求每次修改运行全部检查。
 3. **实施或审查。** 尊重请求是否允许改代码。结构、测试时机和工具方式服从任务，不预设单一开发方法。无独立代理时直接执行，说明复核独立性限制。
 4. **验证实际行为。** 核验契约与关键失败，不把类型检查、lint 或自述当作全部证明。只为具体剩余风险扩大检查；范围外发现单独报告。
-5. **保留有用约束。** 已有记录负责同一规则时更新它。代码能表达的规则尽量由类型、结构或检查负责；背景理由放项目文档，指向源码与版本。可使用[约束记录](assets/constraint.md)。
+5. **保留有用约束。** 优先用结构、类型或检查落实规则。仍需保留的经验[按用途选择归属](references/recurring-corrections.md#选择经验的保存位置)，写入适用的 `AGENTS.md`、负责该方法的 Skill 或 `.agents/skills-hub/dev/` 下对应的持久化文件。优先更新已有记录，可使用[约束记录](assets/constraint.md)。
 
 ## 结构、边界与并发
 
@@ -45,7 +47,7 @@ description: 审计和精简 AGENTS.md、规则与技能指令，判断哪些可
 | 差异和抽象膨胀 | [最小改动](references/minimal-change.md)、[先删后加](references/subtract-first.md) |
 | 重复工作或结论无法复查 | [可重跑工具](references/repeatable-tools.md) |
 | 同样指令反复出现 | [经验进入结构](references/structural-learning.md) |
-| 相同错误反复被纠正 | [错误分型与约束证明](references/recurring-corrections.md) |
+| 首次发现错误、同类错误复发或已有约束被绕过 | [防错前移与约束验证](references/recurring-corrections.md) |
 | 新交互或结构无先例 | [设计比选](references/design-alternatives.md)、[体验优先](references/experience-first.md) |
 | 迁移有明确阶段边界 | [面向结果执行](references/outcome-execution.md) |
 | 工作拆分缺少可靠检查点 | [可验证单元](references/verifiable-units.md) |
@@ -67,4 +69,4 @@ description: 审计和精简 AGENTS.md、规则与技能指令，判断哪些可
 
 ## 交付
 
-说明适用原则、保护对象、实际改动或发现、验证证据，以及未解决约束。不输出与本次任务无关的完整清单。新增项目资料统一以 `.agents/skills-hub/dev/` 为根：当次记录放 `.agents/skills-hub/dev/changes/<日期-主题>/`，长期理由放 `.agents/skills-hub/dev/notes/`。不把目标项目事实写入技能安装目录。
+说明适用原则、保护对象、实际改动或发现、验证证据和未解决约束。更新了项目知识时，给出对应文件和读取入口。项目资料从 `.agents/skills-hub/AGENTS.md` 进入开发域，项目事实留在 `.agents/skills-hub/dev/`，避免写入技能安装目录。

@@ -1,0 +1,78 @@
+body { margin: 0 }
+.dr-demo { height: 100dvh; position: relative }
+.dr-demo .dr-scene { height: 100% }
+.dr-tools { position: absolute; inset: auto 0 3%; display: flex; gap: 8px; justify-content: center }
+.dr-tools[hidden] { display: none }
+.dr-tools button {
+  border-radius: 32px; padding: 7px 14px; background: #202027; color: white;
+  font: 13px system-ui; border: 1px solid #5e5e66; cursor: pointer
+}
+.dr-tools button[aria-pressed=true] { background: #514287 }
+@media (max-height: 280px) { .dr-tools { display: none } }
+
+/* @part icon-ripple-bg */
+.dr-grid { display: block; width: 100%; height: auto; aspect-ratio: 4/5; background: #0b0b0e; pointer-events: none }
+/* @end */
+/* @part halftone-glow */
+.dr-dots { display: block; width: 100%; height: auto; aspect-ratio: 940/208; pointer-events: none }
+/* @end */
+/* @part droplet-arc */
+.dr-arc { display: block; width: 100%; height: auto; aspect-ratio: 1080/680; pointer-events: none }
+/* @end */
+
+/* @part droplet-dock */
+.dr-scene {
+  position: relative; isolation: isolate; width: 100%; aspect-ratio: 4/5; container-type: size;
+  overflow: clip; background: #0b0b0e
+}
+.dr-scene .dr-grid { position: absolute; inset: 0; height: 100% }
+.dr-plot {
+  position: absolute; width: min(100cqw, 118cqh, 1080px); aspect-ratio: 1080/1350;
+  top: 63.33333%; left: 50%; transform: translate(-50%, -63.33333%);
+  pointer-events: none
+}
+.dr-deck {
+  display: flex; box-sizing: border-box; position: absolute; pointer-events: auto;
+  inset: 55.62963% 6.48148% auto; height: 15.40741%; padding: 0 3.7037%;
+  border-radius: 999px; box-shadow: 0 2.4cqw 4.5cqw #0008, 0 1cqw 1cqw #0003
+}
+.dr-glass {
+  position: absolute; inset: 0; border-radius: inherit; background: #18181bf5; overflow: hidden;
+  box-shadow: inset 0 0 2.5cqw #ffffff10
+}
+.dr-glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(179deg,#fff1,transparent 18% 82%,#fff1);
+  box-shadow: inset 0 1px 1px #fff5, inset 0 -1px 1px #fff4, inset 0 0 0 1px #fff1
+}
+.dr-lens, .dr-glass .dr-dots { position: absolute; inset: 0; width: 100%; height: 100% }
+.dr-lens { filter: blur(min(.18cqw,2px)); opacity: .48 }
+.dr-plot .dr-arc { position: absolute; top: 17.77778%; left: 0 }
+.dr-deck button {
+  flex: 1 1 0; position: relative; min-width: 0; display: grid; place-items: center;
+  cursor: pointer; touch-action: manipulation; background: transparent;
+  border: 0; border-radius: 50%; padding: 0; color: #e3e3eb; -webkit-tap-highlight-color: transparent
+}
+.dr-deck svg {
+  display: block; width: 55.814%; overflow: visible; pointer-events: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round
+}
+.dr-deck button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px }
+.dr-deck button:hover:not([aria-current]) { color: white }
+.dr-deck svg > :not(.dr-fill) { opacity: var(--dr-outline, 1) }
+.dr-deck .dr-fill { stroke: var(--dr-color); fill: var(--dr-color); clip-path: circle(var(--dr-wet,0%) at 50% 10%) }
+.dr-deck .dr-cut { stroke: var(--dr-cut-stroke, #2d3039); fill: var(--dr-surface, #19191e) }
+.dr-deck .dr-door { stroke: none; fill: var(--dr-surface, #19191e) }
+.dr-needle { transform-origin: center; transform: rotate(var(--dr-turn, 0deg)) }
+.dr-head { transform: translateY(var(--dr-nod, 0%)) }
+.dr-body { transform: translateY(var(--dr-lift, 0%)) }
+@container (width < 310px) {
+  .dr-deck button:focus-visible { outline-offset: -2px }
+}
+@media (forced-colors: active) {
+  .dr-scene canvas { display: none }
+  .dr-glass { border: 1px solid CanvasText }
+  .dr-deck [aria-current] { outline: 2px solid Highlight; outline-offset: -5px }
+  .dr-deck button:focus-visible { outline: 2px dashed CanvasText; outline-offset: 0 }
+}
+/* @end */

@@ -85,6 +85,7 @@
 | 去除技术文档中的 AI 痕迹 | `dev-writing`（`$dev-writing`） |
 | 去掉产品界面的 AI 味，判断首屏任务、分组、操作主次和用词，按视频改进工作台 | [`$dev-ui-design`](capabilities.md) 的整屏判断与细节精修 |
 | 中文回车选词时误发送，或切换标签后按钮位置跳动 | [`$dev-ui-design`](capabilities.md) 的交互审查与布局复验 |
+| 删除弹窗只问“确定吗”，中英按钮、错误提示或 Agent 审批看不懂 | [`$dev-ui-design`](capabilities.md) 的界面文案与操作后果审查 |
 | 把随机码和生成按钮排在一行，调整信息密度、缺位和窄屏换行 | [`$dev-ui-design`](capabilities.md) 的布局审查 |
 | 按标准写文档、RFC、README、PR 描述或提交信息 | [`$dev-writing`](capabilities.md) |
 | 审计 CLI 与库 API 文档路径、示例、导出和旧链接 | [`$dev-writing`](capabilities.md) 的库文档站方法 |
@@ -92,7 +93,7 @@
 | 给代理脚本化操作应用并证明行为的方法 | `dev-verify`（`$dev-verify`） |
 | 多次重跑后，找回并确认原失败的可比基线 | [`$dev-verify`](capabilities.md) 的证据规则 |
 | 查看非模态浮层和复合控件的可见键盘焦点 | [`$dev-ui-design`](capabilities.md) 的交互审查 |
-| 找开关、时间滑块或数字滚动的现成源码 | [`$dev-ui-motion`](capabilities.md) |
+| 找像素粒子开关、液滴导航、时间滑块或数字滚动的现成源码 | [`$dev-ui-motion`](capabilities.md) |
 | 从真实父项拆子票，或只问哪张可认领 | 拆票用 [`$dev-plan`](capabilities.md)，只读查询用 [`$dev-issue`](capabilities.md) |
 | 让验证技能及其功能图重新符合应用 | `dev-verify`（`$dev-verify`） |
 | 形式化验证竞态、不变量及测试难以触达的属性 | [`$dev-formal-verify`](capabilities.md) |
@@ -108,7 +109,7 @@
 | 将指定版本发布到指定环境 | [`$ops-deploy`](capabilities.md) |
 | 同步本票接口变化或归档多项任务 | `$dev-archive` 在实施中只维护知识与逐层索引。归档时复用或调用项目反思，每项独立核实结果与证据 |
 | 从完成任务中提炼经验 | `dev-reflect`（完整反思方法）；项目知识归 `$dev-archive`，个人方式归 `$dev-personalize`，结构约束归 `$dev-guardrails` |
-| 阻止代理在本仓库重复同样错误 | `dev-guardrails`（`$dev-guardrails`） |
+| 用户纠正或 Agent 主动发现错误，想知道如何更早防住同类问题 | `dev-guardrails` 的 Shift Left 防错方法 |
 | 构建按钮连接已支持 webhook 的操作页面 | `$dev-build`，使用`dev-build`（操作界面方法） |
 | 熟悉 本项目技能 的使用方式 | `$dev-help` |
 

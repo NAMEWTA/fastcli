@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>液滴跃迁玻璃导航栏</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="dr-demo">
+    <!-- @part droplet-dock -->
+    <div class="dr-scene">
+      <!-- @part icon-ripple-bg -->
+      <canvas class="dr-grid" aria-hidden="true"></canvas>
+      <!-- @end -->
+      <div class="dr-plot">
+        <nav class="dr-deck" aria-label="主导航">
+          <div class="dr-glass" aria-hidden="true">
+            <canvas class="dr-lens"></canvas>
+            <!-- @part halftone-glow -->
+            <canvas class="dr-dots" width="940" height="208" aria-hidden="true"></canvas>
+            <!-- @end -->
+          </div>
+          <button type="button" aria-label="首页" aria-current="page">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M2 11 11 3.6Q12 2.8 13 3.6L22 11M4 9.5V19Q4 21 6 21H18Q20 21 20 19V9.5M9 21V18A3 3 0 0 1 15 18V21"/>
+              <g class="dr-fill">
+                <path d="M2 11 11 3.6Q12 2.8 13 3.6L22 11 20 9.5V19Q20 21 18 21H6Q4 21 4 19V9.5Z"/>
+                <path class="dr-door" d="M9 21V18A3 3 0 0 1 15 18V21Z"/>
+              </g>
+            </svg>
+          </button>
+          <button type="button" aria-label="探索">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <path class="dr-needle" d="M7.5 16.5 10 10 16.5 7.5 14 14Z"/>
+              <g class="dr-fill">
+                <circle cx="12" cy="12" r="10"/>
+                <path class="dr-needle dr-cut" d="M7.5 16.5 10 10 16.5 7.5 14 14Z"/>
+              </g>
+            </svg>
+          </button>
+          <button type="button" aria-label="收藏">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 21C8 17.5 2 14 2 8.5C2 3.3 7.6 1.1 12 5C16.4 1.1 22 3.3 22 8.5C22 14 16 17.5 12 21Z"/>
+              <path class="dr-fill" d="M12 21C8 17.5 2 14 2 8.5C2 3.3 7.6 1.1 12 5C16.4 1.1 22 3.3 22 8.5C22 14 16 17.5 12 21Z"/>
+            </svg>
+          </button>
+          <button type="button" aria-label="通知">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M6 16Q4.4 16 5.1 14.6Q7 11.8 7 8A5 5 0 0 1 17 8Q17 11.8 18.9 14.6Q19.6 16 18 16ZM10.3 20Q12 22.4 13.7 20"/>
+              <path class="dr-fill" d="M6 16Q4.4 16 5.1 14.6Q7 11.8 7 8A5 5 0 0 1 17 8Q17 11.8 18.9 14.6Q19.6 16 18 16ZM10.3 20Q12 22.4 13.7 20"/>
+            </svg>
+          </button>
+          <button type="button" aria-label="个人">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle class="dr-head" cx="12" cy="6" r="3"/>
+              <path class="dr-body" d="M5 20Q5 13 12 13T19 20Q19 21 18 21H6Q5 21 5 20Z"/>
+              <g class="dr-fill">
+                <circle class="dr-head" cx="12" cy="6" r="3"/>
+                <path class="dr-body" d="M5 20Q5 13 12 13T19 20Q19 21 18 21H6Q5 21 5 20Z"/>
+              </g>
+            </svg>
+          </button>
+        </nav>
+        <!-- @part droplet-arc -->
+        <canvas class="dr-arc" width="1080" height="680" aria-hidden="true"></canvas>
+        <!-- @end -->
+      </div>
+    </div>
+    <!-- @end -->
+    <footer class="dr-tools">
+      <button type="button" data-replay>重播</button>
+      <button type="button" data-show aria-pressed="false">演示节奏</button>
+    </footer>
+  </main>
+</body>
+</html>

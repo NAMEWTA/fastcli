@@ -1,0 +1,31 @@
+body { margin:0; background:#edeef1; }
+.mp-stage { position:absolute; inset:0; display:grid; place-items:center; container-type:size; background:#edeef1; overflow:hidden; }
+body:has(.mp-tools:not([hidden])) .mp-stage { bottom:56px; }
+.mp-tools:not([hidden]) { position:fixed; inset:auto 0 0; height:56px; display:flex; align-items:center; justify-content:center; gap:8px; background:white; }
+.mp-tools button { font:14px system-ui; background:#f0f1f3; color:#24252a; border:0; border-radius:9px; padding:10px 18px; cursor:pointer; }
+.mp-tools [aria-pressed=true] { background:#222; color:white; }
+/* @part toolbar-dynamic */
+.mp-toolbar-dynamic {
+  position:relative;
+  color:#202127;
+  font:400 clamp(10px,min(3.6cqw,5.35cqh),24px)/1.45 system-ui, "Microsoft YaHei", sans-serif;
+  &, & * { box-sizing:border-box; }
+  & button, & input { color:inherit; font:inherit; }
+  & button { display:inline-flex; align-items:center; justify-content:center; border:0; background:none; padding:0; cursor:pointer; }
+  & button:disabled { cursor:default; }
+  & :focus-visible { outline:2px solid #4689ff; outline-offset:3px; }
+  & svg { display:block; flex:none; }
+  & svg:not(.art) { width:1.25em; height:1.25em; }
+  width:6.125em; max-width:90cqw; background:white; padding:.5em; border-radius:.9em; box-shadow:0 0 0 1px #0001,0 .5em 1.6em #0000000c; transition:width calc(.2s * var(--mp-rate)) cubic-bezier(.2,.8,.3,1.05);
+  &:has(.short[hidden]) { width:18.75em; }
+  & div:not([hidden]) { display:flex; gap:.5em; overflow:hidden; padding:.25em; margin:-.25em; }
+  & button { border-radius:.55em; height:2.3em; flex:0 0 2.3em; }
+  & button:disabled { color:#94979c; }
+  & button:enabled:hover { background:#f1f1f2; }
+  & input { min-width:0; width:100%; border:1px solid #ddd; border-radius:.55em; padding:0 .6em; font-size:.93em; }
+  & input:focus { outline-offset:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mp-toolbar-dynamic, .mp-toolbar-dynamic * { animation:none !important; transition:none !important; }
+}
+/* @end */

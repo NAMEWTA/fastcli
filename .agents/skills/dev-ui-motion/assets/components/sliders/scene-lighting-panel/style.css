@@ -1,0 +1,273 @@
+/* @part glass-rim */
+.lc-glass {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--lc-tint,linear-gradient(transparent,transparent)), linear-gradient(115deg,#101419,#0b0d0f 51%,#101116);
+  color: #fbfdff;
+  font: 600 1em/1 "Segoe UI",system-ui,sans-serif;
+  letter-spacing: .005em;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lc-glass::before, .lc-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+}
+.lc-glass::before {
+  box-shadow: inset .12em .2em .56em -.24em #a6d7ff3b, inset -.12em -.18em .54em -.22em #c2abff52,
+    inset 0 0 .15em #faf8ff40;
+  background: radial-gradient(ellipse 50% 27% at 6% -9%,#9ed6ff29,transparent),
+              radial-gradient(ellipse 56% 32% at 92% 109%,#ad8cff2b,transparent);
+}
+.lc-glass::after {
+  padding: max(.75px,.038em);
+  background: radial-gradient(ellipse 63% 55% at 5% 0,#e2faff,#9cd4ffb0 32%,transparent 68%),
+    radial-gradient(ellipse 64% 78% at 97% 99%,#faf7ff,#c5adffbf 37%,transparent 72%),
+    linear-gradient(174deg,#ffffff6b,transparent 55%,#fff5);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.lc-glass svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.lc-glass:focus-visible, .lc-glass:has(input:focus-visible) {
+  outline: max(2px,.075em) solid #aff2ff;
+  outline-offset: max(1px,.09em);
+}
+/* @end */
+
+/* @part light-drag */
+.lc-glass canvas, .lc-glass input[type=range] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.lc-glass input[type=range] {
+  touch-action: none;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+.lc-glass input:disabled { cursor: default }
+.lc-glass:has(input:enabled:hover)::after, .lc-glass:has(input:active)::after { background-color: #c0dfff87 }
+/* @end */
+
+/* @part light-fader */
+.lc-fader {
+  width: 100%;
+  aspect-ratio: 223/592;
+  border-radius: 25% / 9.45%;
+  container-type: inline-size;
+}
+.lc-fader svg {
+  position: absolute;
+  width: 27%;
+  left: 36.5%;
+  top: 5.6%;
+  transform-origin: 50% 0;
+}
+.lc-fader span {
+  position: absolute;
+  text-align: center;
+  width: 100%;
+  bottom: 6.4%;
+  left: 0;
+  font-size: 18.85cqw;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 .05em .32em #0004;
+}
+.lc-fader input[type=range] { writing-mode: vertical-lr; direction: rtl; cursor: ns-resize }
+.lc-fader input:disabled { cursor: default }
+/* @end */
+
+/* @part kelvin-arc */
+.lc-kelvin {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1020/156;
+  border-radius: 999px;
+}
+.lc-kelvin svg { position: absolute; top: 32%; left: 5.1%; width: 5.75% }
+.lc-kelvin svg + svg { left: auto; right: 4.65%; width: 6.2%; top: 31% }
+.lc-kelvin span {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  left: 0;
+  bottom: 15%;
+  font-size: 3.85cqw;
+  font-variant-numeric: tabular-nums;
+}
+.lc-kelvin input[type=range] { cursor: ew-resize }
+/* @end */
+
+/* @part scene-switch */
+.lc-panel {
+  width: var(--lc-width,100%);
+  aspect-ratio: 1560/1026;
+  display: grid;
+  grid-template-rows: 13.26% 57.7% 15.2%;
+  align-content: space-between;
+  container-type: inline-size;
+  color-scheme: dark;
+  --lc-speed: 240ms;
+}
+.lc-panel[data-tempo=show], .lc-panel[data-playing] { --lc-speed: 480ms }
+.lc-panel .lc-glass { font-size: 2.84cqw }
+.lc-panel button {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 2.35cqw;
+  transition: transform var(--lc-speed) cubic-bezier(.18,1.55,.34,1), box-shadow var(--lc-speed);
+}
+.lc-panel button:hover { box-shadow: inset 0 0 1.25em #a3c8ff29 }
+.lc-panel button:active { transform: scale(.94); transition-duration: 80ms }
+.lc-panel button svg { width: 3.93cqw }
+.lc-panel button:disabled { cursor: default; opacity: .6 }
+.lc-head, .lc-base, .lc-bank, .lc-scenes { display: grid; min-height: 0 }
+.lc-panel .lc-head {
+  position: relative;
+  z-index: 3;
+  grid-template-columns: 33.97% 4.62% 35.38% 4.68% 8.85% 3.65% 8.85%;
+}
+.lc-head > button { border-radius: 999px }
+.lc-head .lc-room { font-size: 3.3cqw; justify-content: start; padding-left: 3.34cqw; gap: 3.05cqw }
+.lc-room svg + span { display: block }
+.lc-room svg:last-child { position: absolute; right: 3.48cqw; width: 2.45cqw; stroke-width: 1.6 }
+.lc-head .lc-power { grid-column: 3; gap: 2.5cqw; justify-content: start; padding-left: 3.27cqw }
+.lc-head .lc-power svg { width: 3.14cqw }
+.lc-power i {
+  display: block;
+  position: absolute;
+  right: 5.4%;
+  width: 28.8%;
+  height: 64%;
+  border-radius: 999px;
+  background: linear-gradient(168deg,#30416d,#242238 48%,#463049);
+  box-shadow: inset 0 .055em .066em #d6efff, inset 0 -.035em .05em #d9c3ff, inset 0 0 .34em #8d93e8;
+}
+.lc-power i::after {
+  content: "";
+  position: absolute;
+  inset: 7% auto 7% 4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(168deg,white 12%,#eeeefd 50%,#d4d6ed 72%,#fff 96%);
+  box-shadow: .02em .035em .18em #0005,0 0 .42em #def5ff66;
+  transition: transform var(--lc-speed) cubic-bezier(.28,0,.1,1);
+}
+.lc-power[aria-checked=true] i::after { transform: translateX(95%) }
+.lc-power[aria-checked=false] i { background: linear-gradient(160deg,#182431,#433039) }
+.lc-head .lc-plus, .lc-head .lc-more { grid-column: 5; border-radius: 34% }
+.lc-head .lc-more { grid-column: 7 }
+.lc-head .lc-more svg, .lc-head .lc-plus svg { width: 3.16cqw }
+.lc-head .lc-more svg { stroke: none; fill: currentColor; width: 3.97cqw }
+.lc-options:not([hidden]) {
+  position: absolute;
+  top: 109%;
+  right: 0;
+  display: grid;
+  gap: .6cqw;
+  padding: .9cqw;
+  background: #08090bef;
+  border-radius: 2.4cqw;
+  box-shadow: 0 1cqw 3cqw #0009;
+}
+.lc-options button { padding: 1.6cqw 3cqw; border-radius: 1.6cqw }
+.lc-bank { grid-template-columns: 17% repeat(5,14.3%); column-gap: 2.3% }
+.lc-scenes { width: 85.3%; gap: 5.4%; grid-template-rows: repeat(3,1fr) }
+.lc-bank .lc-fader { height: 100%; min-height: 0; aspect-ratio: auto }
+.lc-scenes button.lc-glass { flex-direction: column; gap: .68cqw; padding-bottom: .6cqw; border-radius: 20% / 26%; font-size: 2.23cqw }
+.lc-scenes button[aria-pressed=true], .lc-save[data-saved] {
+  --lc-tint: radial-gradient(ellipse 64% 39% at 15% 102%,#ffbcec 4%,#ff75ce96 17%,transparent 43%),
+    radial-gradient(ellipse 58% 74% at 8% 79%,#ef50d6bf,#b545c654 40%,transparent 79%),
+    radial-gradient(ellipse 92% 106% at -5% 0,#a694ff,#4439d7a6 35%,#403b883f 71%,transparent);
+}
+.lc-scenes button[aria-pressed=true]::after, .lc-save[data-saved]::after {
+  background: linear-gradient(125deg,#fff,#c1caff87 34%,#fff1 52%,#c3acffb8 93%),
+              linear-gradient(25deg,white,transparent 30%);
+}
+.lc-base { grid-template-columns: 65.32% 30.7%; justify-content: space-between }
+.lc-base .lc-save { border-radius: 999px; padding-left: 5.2cqw }
+.lc-save svg { position: absolute; left: 12.6% }
+.lc-save:not([data-saved]) svg + svg, .lc-save[data-saved] svg:first-child { display: none }
+@media (prefers-reduced-motion: no-preference) {
+  .lc-panel[data-playing] .lc-plus svg { animation: lc-turn 3.8s ease-in-out 3 }
+  .lc-panel[data-playing] .lc-more svg { animation: lc-bob 1.55s ease-in-out 7 }
+  .lc-panel[data-playing] .lc-glass::after {
+    background-color: #ebf7ff42;
+    animation: lc-glint 3s ease-in-out 4;
+  }
+  .lc-panel[data-playing] .lc-fader:nth-child(even)::after { animation-delay: -.9s }
+  .lc-panel[data-playing] .lc-power[aria-checked=true] svg { filter: drop-shadow(0 0 .24em #ffc585) }
+}
+@keyframes lc-turn { 50%,65% { rotate: 45deg } }
+@keyframes lc-bob { 25% { rotate: 14deg } 75% { rotate: -14deg } }
+@keyframes lc-glint {
+  0%, 48%, 100% { opacity: .68 }
+  25%, 76% { opacity: 1 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lc-panel button, .lc-power i::after { transition: none }
+  .lc-panel button:active { transform: none }
+}
+/* @end */
+
+body { margin: 0; background: #000 }
+.lc-demo {
+  container: lc-stage / size;
+  display: grid;
+  width: 100cqw;
+  height: 100cqh;
+  place-items: center;
+  background: #000;
+  --lc-width: min(86.6667cqw,130cqh);
+}
+.lc-demo:has(+ .lc-controls:not([hidden])) { height: calc(100cqh - 58px); --lc-width: min(90cqw,134cqh) }
+@container lc-stage (width < 570px) and (aspect-ratio < 1) {
+  .lc-demo .lc-panel { width: min(92cqw,78cqh); aspect-ratio: 1/1.2; grid-template-rows: 10% 59% 26% }
+  .lc-head .lc-room { font-size: 3.95cqw; padding-left: 2.6cqw; gap: 2cqw }
+  .lc-head .lc-room svg:last-child { right: 2cqw }
+  .lc-head .lc-power { font-size: 3.38cqw; gap: 1.5cqw; padding-left: 2.5cqw }
+  .lc-head .lc-power i { height: auto; aspect-ratio: 1.83 }
+  .lc-head .lc-plus svg, .lc-head .lc-more svg { width: 5cqw }
+  .lc-head .lc-options button { font-size: 3.8cqw; min-height: 11cqw }
+  .lc-bank { grid-template-columns: repeat(5,1fr); grid-template-rows: 18% 76%; align-content: space-between }
+  .lc-scenes { grid-column: 1/-1; width: 100%; grid-template-columns: repeat(3,1fr); grid-template-rows: 100%; gap: 3% }
+  .lc-scenes button.lc-glass { flex-direction: row; font-size: 3.9cqw; gap: 1.7cqw; border-radius: 4cqw }
+  .lc-scenes button svg { width: 5.8cqw }
+  .lc-fader span { font-size: 21cqw }
+  .lc-base { grid-template-columns: 100%; grid-template-rows: 49% 40%; align-content: space-between }
+  .lc-base .lc-save { width: 56%; justify-self: center; font-size: 4.2cqw; padding-left: 6.5cqw }
+  .lc-base .lc-save svg { width: 5.6cqw }
+}
+.lc-controls:not([hidden]) { height: 54px; display: flex; justify-content: center; gap: 12px; align-items: start }
+.lc-controls button {
+  font: 14px/1.2 system-ui,sans-serif;
+  background: #15161c;
+  border: 1px solid #ffffff38;
+  color: #f1f3ff;
+  border-radius: 30px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+.lc-controls button:hover, .lc-controls button[aria-pressed=true] { background: #393453 }

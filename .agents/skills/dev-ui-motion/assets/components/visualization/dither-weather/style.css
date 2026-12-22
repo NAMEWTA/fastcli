@@ -1,0 +1,113 @@
+/* @part weather-scene */
+.dw-sky {
+  display: block; width: 100%; aspect-ratio: 88 / 47;
+  background: var(--dw-sky,#0a0a0a); border-radius: 2% / 4%;
+}
+/* @end */
+/* @part dot-temperature */
+.dw-digits { display: block; width: var(--dw-readout,80px); aspect-ratio: 17 / 8 }
+/* @end */
+/* @part hourly-weather */
+.dw-card {
+  --dw-text: #f4f4f6; --dw-muted: #aaa9ac; --dw-rule: #ffffff0c;
+  container-type: inline-size; position: relative; box-sizing: border-box;
+  width: min(100%,var(--dw-width,380px)); padding: 0;
+  color: var(--dw-text); background: #111; border-radius: 4.2% / 3.4%;
+  box-shadow: inset 0 0 0 max(1px,.05em) #ffffff12; overflow: hidden;
+  font: 400 16px/1.2 "Segoe UI",system-ui,sans-serif;
+  font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent;
+}
+.dw-card * { box-sizing: border-box }
+.dw-card button {
+  color: inherit; background: transparent; padding: 0; cursor: pointer; border: none;
+  touch-action: manipulation; font: inherit; border-radius: 1.9cqw; user-select: none;
+}
+.dw-card button:hover { background: #ffffff11 }
+.dw-card button:focus-visible { outline: max(1px,.37cqw) solid #ffbf58; outline-offset: .2cqw }
+.dw-card button:active { transform: scale(.96) }
+.dw-card header, .dw-now, .dw-heading {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-inline: 4.1cqw; font-size: 3.12cqw; line-height: 1.3;
+}
+.dw-card header { height: 10.5cqw; padding-top: 1cqw }
+.dw-card strong { font-weight: 600 }
+.dw-condition, .dw-unit span, .dw-card dt, .dw-heading span, .dw-precip {
+  color: var(--dw-muted); font-weight: 400;
+}
+.dw-card .dw-sky { width: 95.8cqw; margin: 0 auto }
+.dw-now {
+  height: 17.15cqw; padding-top: .8cqw; padding-left: 2.1cqw;
+  text-align: right; font-size: 3.05cqw;
+}
+.dw-card .dw-unit {
+  display: flex; align-items: flex-start; padding: 1.06cqw 2.8cqw 1.06cqw 1.4cqw;
+  gap: 1.25cqw; --dw-readout: 21.05cqw;
+}
+.dw-unit span { margin-top: 1.04cqw }
+.dw-precip { display: block; margin-top: 1.66cqw }
+.dw-summary { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.dw-card dl {
+  border-block: 1px solid var(--dw-rule); margin: 0 2.1cqw; padding: 0 2cqw;
+  display: grid; grid-template-columns: 1fr 1fr .9fr; align-items: center; height: 16.4cqw;
+}
+.dw-card dt, .dw-heading { font-size: 2.87cqw }
+.dw-card dd { margin: 2.1cqw 0 0; font-size: 3.17cqw }
+.dw-heading { height: 7.6cqw; padding-right: 2.1cqw; padding-top: 1cqw }
+.dw-card .dw-live { padding: 1.2cqw 2cqw }
+.dw-hours { display: grid; grid-template-columns: repeat(6,1fr); gap: 1cqw; padding: 0 3.1cqw 3.25cqw }
+.dw-hours button {
+  display: grid; grid-template-rows: 5cqw 5cqw 5cqw; justify-items: center; align-content: center;
+  align-items: center; height: 18.2cqw; font-size: 3.04cqw;
+}
+.dw-hours button[aria-pressed=true] { background: #252525 }
+.dw-hours span { color: var(--dw-muted); font-size: 2.9cqw }
+.dw-hours i { display: block; width: 3.16cqw; border-radius: 999px; background: #494949 }
+.dw-hours [aria-pressed=true] span { color: white }
+.dw-hours [aria-pressed=true] i { background: white }
+/* @end */
+
+body { margin: 0; background: #101011 }
+.dw-demo {
+  display: grid; place-items: center; grid-template-columns: 100%; overflow: hidden;
+  min-height: 100cqh; background: #101011;
+}
+.dw-demo:has(+ .dw-tools:not([hidden])) { min-height: calc(100cqh - 56px) }
+.dw-tools:not([hidden]) {
+  display: flex; justify-content: center; align-items: start; gap: 10px; height: 56px;
+}
+.dw-tools button {
+  font: 14px/1.3 system-ui,sans-serif; cursor: pointer; color: #dedee4;
+  padding: 9px 16px; border: 1px solid #fff2; border-radius: 24px; background: #ffffff0c;
+}
+.dw-tools button:is(:hover,[aria-pressed=true]) { background: #eee; color: #171717 }
+
+.dw-demo {
+  position: relative; isolation: isolate; background:
+    radial-gradient(ellipse at 102% 28%,#bcc7d7,transparent 31%),
+    radial-gradient(ellipse at 66% 115%,#8590a2,transparent 40%),
+    linear-gradient(151deg,#cdd5df,#374052 24%,#08090b 50%,#424a59 86%,#222732);
+}
+.dw-demo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle,#090a0e99 28%,transparent 36%) 0 0/8px 8px,
+              radial-gradient(circle,#090a0e99 28%,transparent 36%) 4px 4px/8px 8px;
+}
+.dw-frame {
+  display: grid; justify-items: center; align-items: center; grid-template-columns: 100%;
+  width: 92.5cqw; margin-block: 3.65cqh; min-height: 92.7cqh;
+  background: #101010; border-radius: 1.2cqw; box-shadow: 0 .7cqw 2cqw #000a;
+  --dw-width: min(52.8cqw,70.5cqh,850px);
+}
+.dw-demo:has(+ .dw-tools:not([hidden])) .dw-frame {
+  min-height: calc(92.7cqh - 56px); --dw-width: min(90cqw,max(300px,calc(70.5cqh - 40px)),850px);
+}
+@media (max-aspect-ratio: 1/1) {
+  .dw-frame { --dw-width: min(90cqw,76cqh) }
+}
+@media (max-width: 640px) {
+  .dw-demo .dw-frame { --dw-width: min(89cqw,73cqh) }
+}
+@container (width < 390px) {
+  .dw-card header, .dw-now, .dw-hours button, .dw-card dd { font-size: 3.6cqw }
+  .dw-card dt, .dw-heading, .dw-hours span { font-size: 3.35cqw }
+}

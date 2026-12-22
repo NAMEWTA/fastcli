@@ -1,0 +1,196 @@
+/* @part shell */
+.wake {
+  --wake-base: #191d1c;
+  --wake-ink: #eff4f2;
+  --wake-muted: #a7aeab;
+  --wake-duration: 230ms;
+  container-type: inline-size;
+  position: relative;
+  width: var(--wake-width, min(100%, 32rem));
+  aspect-ratio: 1.127;
+  border-radius: 8% / 9%;
+  overflow: hidden;
+  color: var(--wake-ink);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: var(--wake-base);
+  box-shadow: 0 15px 30px #0005, inset 0 1px 2px #ffffff15;
+  isolation: isolate;
+  font-variant-numeric: tabular-nums;
+}
+.wake[data-tempo="show"] { --wake-duration: 470ms }
+.wake svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2 }
+.wake-readout {
+  display: flex; align-items: baseline; gap: 2.5cqw; position: relative;
+  margin: 4.4cqw 8cqw 0 6.8cqw; font-size: 3.8cqw; font-weight: 600;
+}
+.wake-readout > span:nth-child(2) { opacity: .8 }
+.wake-early {
+  margin-left: auto; align-self: center; text-align: right;
+  font-size: 2.6cqw; color: var(--wake-muted); font-weight: 400;
+}
+.wake strong { display: block; color: var(--wake-ink); font-weight: 600; font-size: 3.3cqw; margin-top: .65cqw }
+.wake-early strong { font-size: 3.8cqw }
+/* @end */
+
+/* @part rolling-digits */
+.roll-digits {
+  display: inline-flex; font-variant-numeric: tabular-nums;
+  font-size: var(--digits-size, 1em); font-weight: 500; letter-spacing: -.035em;
+  line-height: 1.1; font-family: Arial, sans-serif;
+  overflow: hidden; height: 1.1em; align-items: baseline;
+  mask-image: linear-gradient(transparent,#000 17% 83%,transparent);
+}
+.roll-digits > span { display: inline-block; position: relative; white-space: pre }
+.roll-digits i { position: absolute; inset: 0; font-style: normal }
+.wake .roll-digits { --digits-size: 15.65cqw }
+/* @end */
+
+/* @part resting-transition */
+.wake-head {
+  display: flex; align-items: center; gap: 4.8cqw;
+  margin: 6.8cqw 7.4cqw 0; font-size: 4cqw; font-weight: 600;
+}
+.wake-mode { position: relative; margin-right: auto }
+.wake-mode span { display: flex; gap: 2cqw; align-items: center; white-space: nowrap }
+.wake-mode span + span { position: absolute; top: 0; opacity: 0; transform: translateY(65%) }
+.wake-mode svg { width: 5.6cqw; color: #ffb576; filter: drop-shadow(0 0 2cqw #ffad63a8) }
+.wake-mode span + span svg { color: #c6a7ff; filter: none }
+.wake-head button {
+  width: 10.2cqw; height: 5.8cqw; padding: 0; position: relative; border-radius: 8cqw;
+  cursor: pointer; background: #f9f9f7; border: 0; color: #211d1a;
+  touch-action: manipulation;
+}
+.wake-head button::after {
+  content: ""; position: absolute; top: 10%; left: 6%; height: 80%; aspect-ratio: 1;
+  border-radius: 50%; background: currentColor; transform: translateX(91%);
+  transition: transform var(--wake-duration) cubic-bezier(.2,.8,.25,1), background-color var(--wake-duration);
+}
+.wake-head button::before { content: ""; position: absolute; inset: -10px -6px }
+.wake-head button:focus-visible, .wake-arc:has(input:focus-visible) { outline: 2px solid #ffcb8a; outline-offset: 4px }
+.wake-meter { display: flex; height: 3.8cqw; align-items: center; gap: 1.45cqw; opacity: 0 }
+.wake-meter i { height: 100%; width: .55cqw; background: #fac2ac; border-radius: 1cqw }
+.wake-mode span, .wake-head button, .wake-readout, .wake-arc, .wake-devices, .wake-meter {
+  transition: opacity var(--wake-duration), transform var(--wake-duration), background-color var(--wake-duration);
+}
+.wake.is-resting .wake-head button { background: #393b42; color: #fafafa }
+.wake.is-resting .wake-head button::after { transform: translateX(0) }
+.wake.is-resting .wake-mode span:first-child { opacity: 0; transform: translateY(-65%) }
+.wake.is-resting .wake-mode span + span { opacity: .7; transform: translateY(0) }
+.wake.is-resting .wake-readout, .wake.is-resting .wake-devices { opacity: .6 }
+.wake.is-resting .wake-arc { opacity: .24; cursor: default }
+.wake.is-active .wake-meter { opacity: 1 }
+.wake.is-active .wake-meter i { animation: wake-bars 1s ease-in-out infinite alternate }
+.wake-meter i:nth-child(2n) { animation-delay: -.45s !important }
+.wake-meter i:nth-child(3n) { animation-delay: -.8s !important }
+@keyframes wake-bars { from { transform: scaleY(.3) } to { transform: scaleY(1) } }
+/* @end */
+
+/* @part arc-slider */
+.wake-arc {
+  position: absolute; top: 36.8%; left: 5.8%; width: 88.4%; aspect-ratio: 3;
+  cursor: ew-resize; touch-action: pan-y; user-select: none;
+}
+.wake-arc svg { width: 100%; overflow: visible; stroke: none }
+.wake-arc input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none }
+.wake-guide {
+  position: absolute; left: var(--x); top: var(--y); bottom: 17.5%;
+  width: 1px; background: repeating-linear-gradient(#ffdcb2aa 0 2px,transparent 2px 6px);
+}
+.wake-guide::after {
+  content: ""; position: absolute; bottom: 0; width: .8cqw; aspect-ratio: 1;
+  border-radius: 50%; transform: translate(-40%,40%); background: #ffbf93;
+}
+/* @end */
+
+/* @part glowing-orb */
+.wake-orb {
+  position: absolute; top: var(--y,50%); left: var(--x,50%); width: 3.7%;
+  aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%;
+  background: #fff; color: var(--orb-gold,#ffb362); pointer-events: none;
+  box-shadow: 0 0 1cqw .6cqw #fffbc3,0 0 3cqw 1.5cqw currentColor,0 0 7cqw 3cqw #ff9966bd,0 0 18cqw 7cqw #ff97694a;
+  transition: opacity .25s, transform .32s;
+}
+.wake-orb::before, .wake-orb::after { content: ""; position: absolute; border-radius: 50% }
+.wake-orb::before {
+  inset: -1050% -1400%;
+  background: radial-gradient(ellipse 15% 7%,#ffffe8 4%,#fff8bba1 33%,transparent 95%),
+    radial-gradient(ellipse 11% 16%,#ffedaabb,#ffa07755 42%,transparent),
+    radial-gradient(ellipse,#ffbc693a,transparent 67%);
+  transform: rotate(var(--slope,0deg));
+  mix-blend-mode: screen;
+}
+.wake-orb::after {
+  inset: -105%; border: 1px dotted #fff6; box-shadow: 0 0 0 .55cqw #ffdfab25;
+  background: radial-gradient(closest-side,transparent 82%,#ffdfab30,transparent);
+}
+.wake:not(.is-active) .wake-orb { opacity: .9; transform: translate(-50%,-50%) scale(.46) }
+.wake.is-resting .wake-orb { opacity: .5 }
+.wake.is-active .wake-orb::after { animation: wake-pulse 1.8s ease-in-out infinite alternate }
+.wake.is-active .wake-orb {
+  box-shadow: 0 0 1.2cqw .8cqw #ffffc2,0 0 3cqw 2.2cqw currentColor,
+    0 0 7cqw 4cqw #ff916b99,0 0 19cqw 10cqw #ff966737;
+}
+@keyframes wake-pulse { to { transform: scale(1.25); opacity: .4 } }
+/* @end */
+
+/* @part light-sweep */
+.wake-beam {
+  position: absolute; top: 75%; left: 6%; width: 88%; height: 1px;
+  background: #ffffff0f;
+}
+.wake-beam::after {
+  content: ""; position: absolute; left: 0; top: -1cqw;
+  height: 2cqw; width: 30%; filter: blur(.3cqw);
+  background: radial-gradient(ellipse,#ffdcbe99,transparent 70%);
+  opacity: 0;
+}
+.is-active .wake-beam::after { animation: wake-sweep 2.7s linear infinite }
+@keyframes wake-sweep {
+  0% { transform: translateX(-65%); opacity: 0 }
+  15%,85% { opacity: 1 }
+  100% { transform: translateX(300%); opacity: 0 }
+}
+/* @end */
+
+/* @part linked-values */
+.wake-devices { position: absolute; inset: 80.8% 6.8% auto; display: grid; grid-template-columns: repeat(3,1fr); gap: 3cqw }
+.wake-devices > div {
+  display: grid; grid-template-columns: 8cqw 1fr; column-gap: 2.5cqw;
+  font-size: 2.55cqw; color: var(--wake-muted); align-items: center;
+}
+.wake-devices svg {
+  grid-row: span 2; color: #e9b699; width: 4.3cqw; padding: 1.85cqw;
+  border-radius: 50%; background: #fff1; stroke-width: 1.6;
+  box-sizing: content-box;
+}
+.wake-devices > div:nth-child(2) svg { color: #f4dcb5 }
+.wake-devices > div:last-child svg { color: #d4bbfc }
+.wake.is-active .wake-devices svg {
+  box-shadow: inset 0 0 0 1px currentColor, inset 0 0 1.5cqw #fff3;
+  filter: drop-shadow(0 0 1.5cqw currentColor);
+  animation: wake-ring 2.7s ease-out infinite;
+}
+.wake-devices > div:nth-child(2) svg { animation-delay: -.9s !important }
+.wake-devices > div:last-child svg { animation-delay: -1.8s !important }
+@keyframes wake-ring { 18% { outline: 1px solid currentColor; outline-offset: .9cqw } 38%,100% { outline: 1px solid transparent; outline-offset: 1.9cqw } }
+/* @end */
+
+.wake-demo { min-height: 100cqh; display: grid; place-items: center; background: #040706 }
+body { margin: 0 }
+.wake-demo .wake { --wake-width: min(94cqw, 100cqh, 690px) }
+.wake-demo:has(+ .wake-controls:not([hidden])) .wake { --wake-width: min(94cqw, calc(108cqh - 84px), 690px) }
+.wake-controls {
+  position: fixed; bottom: 5px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+}
+.wake-controls button { background: #161a1a; padding: 6px 14px; border: 0; border-radius: 30px; cursor: pointer; color: #ddd; font: 13px system-ui }
+.wake-controls button:hover,.wake-controls [aria-pressed=true] { background: #454039 }
+/* @part resting-transition */
+@media (prefers-reduced-motion: reduce) {
+  .wake *, .wake ::before, .wake ::after { transition: none !important; animation: none !important }
+}
+@media (forced-colors: active) {
+  .wake, .wake-head button { outline: 1px solid ButtonText }
+  .wake-head button::after { background: ButtonText }
+  .wake-arc input { opacity: 1 }
+}
+/* @end */

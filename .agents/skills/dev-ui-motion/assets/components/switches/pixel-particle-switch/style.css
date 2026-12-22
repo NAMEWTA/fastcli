@@ -1,0 +1,79 @@
+body { margin: 0 }
+.pp-demo { position: relative; height: 100dvh; container-type: size }
+.pp-demo .pp-scene { height: 100% }
+.pp-tools { position: absolute; inset: auto 0 4%; display: flex; justify-content: center; gap: 8px }
+.pp-tools[hidden] { display: none }
+.pp-tools button {
+  color: white; background: #292934; border: 1px solid #767685; border-radius: 24px;
+  padding: 7px 14px; cursor: pointer; font: 13px system-ui
+}
+.pp-tools button[aria-pressed=true] { background: #235574 }
+@media (max-height: 290px) { .pp-tools { display: none } }
+
+/* @part pixel-theme-switch */
+.pp-scene {
+  display: grid; place-items: center; isolation: isolate; min-height: 80px;
+  background: color-mix(in srgb, var(--pp-night, #16161d), var(--pp-day, #f6f4ef) var(--pp-light, 0%))
+}
+.pp-scene .pp-track { width: min(78%, 64cqh * 2.05, var(--pp-width, 480px)) }
+/* @end */
+
+/* @part squircle-track */
+.pp-track {
+  --pp-light: 0%;
+  --pp-rim: var(--pp-ice, #6ee7ff);
+  --pp-angle: 180deg;
+  --pp-well: color-mix(in srgb, #060609, #d4d2ce var(--pp-light));
+  position: relative; display: block; container-type: inline-size; padding: 0;
+  box-sizing: border-box; appearance: none; width: min(100%, var(--pp-width, 480px));
+  aspect-ratio: 2.05; cursor: pointer; border: 0; border-radius: 12.5% / 25.5%;
+  background: var(--pp-well);
+  box-shadow: inset 0 1px 2px #0007, 0 1px 1px #fff2;
+  touch-action: pan-y; user-select: none; -webkit-tap-highlight-color: transparent
+}
+.pp-track::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 1.5cqw 3cqw 6cqw #0005, inset -1cqw -.6cqw 2.5cqw #0003,
+    inset 0 -.5cqw 1cqw #fff2, 0 .45cqw .45cqw #fff2;
+  pointer-events: none
+}
+.pp-track:focus-visible { outline: 3px solid var(--pp-focus, #2586f4); outline-offset: 6px }
+.pp-track:active { cursor: grabbing }
+.pp-thumb {
+  position: absolute; display: grid; place-items: center;
+  width: 46%; aspect-ratio: 1; left: 2.5%; top: 50%; border-radius: 25%;
+  transform: translate(var(--pp-offset, 0%), -50%) scale(var(--pp-stretch, 1), var(--pp-press, 1));
+  background: conic-gradient(from var(--pp-angle), var(--pp-rim), var(--pp-rim) 37deg,
+    transparent 104deg 256deg, var(--pp-rim) 323deg);
+  box-shadow: 1.3cqw 2.2cqw 4.5cqw #0006, 0 1cqw 1.4cqw #0003
+}
+.pp-thumb::before, .pp-thumb::after { content: ""; position: absolute; border-radius: inherit }
+.pp-thumb::before { inset: -1cqw; background: inherit; filter: blur(2.8cqw); opacity: .88 }
+.pp-thumb::after {
+  --top: color-mix(in srgb, #565c72, #fcfbfa var(--pp-light));
+  --bottom: color-mix(in srgb, #3c425a, #fdfcfb var(--pp-light));
+  inset: .75cqw; border-radius: 24%;
+  background:
+    radial-gradient(ellipse 84% 44% at 18% 4%, rgb(255 208 118 / var(--pp-warm, 0)), transparent),
+    radial-gradient(ellipse 88% 40% at 50% 110%, rgb(115 209 255 / var(--pp-cold, .95)), transparent),
+    linear-gradient(172deg, var(--top), var(--bottom) 74%, var(--top));
+  box-shadow: inset 0 .65cqw 1.5cqw #fff2, inset 0 .35cqw .25cqw #fff3,
+    inset var(--pp-x, 0cqw) var(--pp-y, -1cqw) 2cqw color-mix(in srgb, var(--pp-rim) 58%, transparent),
+    0 0 .4cqw .32cqw #0006
+}
+/* @end */
+
+/* @part particle-glyph */
+.pp-glyph { position: relative; z-index: 1; display: block; width: 62%; height: auto; aspect-ratio: 1; pointer-events: none }
+/* @end */
+
+/* @part squircle-track */
+@media (forced-colors: active) {
+  .pp-track { background: Canvas; outline: 2px solid ButtonText; box-shadow: none }
+  .pp-track:focus-visible { outline: 3px solid Highlight }
+  .pp-track::before, .pp-thumb::before, .pp-thumb::after { display: none }
+  .pp-thumb { background: ButtonText; box-shadow: none }
+  .pp-track[aria-checked=true] .pp-thumb { background: Highlight }
+  .pp-thumb > canvas { visibility: hidden }
+}
+/* @end */

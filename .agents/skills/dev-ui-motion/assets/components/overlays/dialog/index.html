@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>淡入缩放弹窗</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="mp-stage">
+<!-- @part dialog -->
+<div class="mp-dialog">
+  <button class="launch" type="button" aria-haspopup="dialog" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>加入书单</span></button>
+  <section role="dialog" aria-label="更改书单" inert>
+    <strong>加入周末书单？</strong>
+    <p>下次可以在书单中找到《荒野之声》。</p>
+    <div><button type="button" class="close">取消</button><button type="button" class="accept">加入</button></div>
+  </section>
+</div>
+<!-- @end -->
+</main>
+<footer class="mp-tools"><button type="button">重播</button><button type="button" aria-pressed="false">慢速演示</button></footer>
+</body>
+</html>

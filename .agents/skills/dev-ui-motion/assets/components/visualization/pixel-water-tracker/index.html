@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>像素饮水记录卡</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="pw-demo">
+    <!-- @part water-tracker -->
+    <section class="pw-card" lang="en" aria-label="Water tracker">
+      <!-- @part pixel-tank -->
+      <canvas class="pw-tank" aria-hidden="true"></canvas>
+      <!-- @end -->
+      <div class="pw-controls">
+        <div><strong>Today</strong><span>3 glasses to go</span></div>
+        <button class="pw-undo" type="button" aria-label="Undo 250 ml">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 4-5 5 5 5M5 9h9a5.5 5.5 0 0 1 0 11H9"/>
+          </svg>
+        </button>
+        <button class="pw-add" type="button" aria-label="Add 250 ml">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
+          250 ml
+        </button>
+      </div>
+      <output aria-live="polite"></output>
+      <!-- @part fish-jump -->
+      <canvas class="pw-fish" width="90" height="100" aria-hidden="true"></canvas>
+      <!-- @end -->
+    </section>
+    <!-- @end -->
+  </main>
+  <footer class="pw-tools">
+    <button type="button" data-speed>实用节奏</button>
+    <button type="button" data-replay>原片回放</button>
+  </footer>
+</body>
+</html>

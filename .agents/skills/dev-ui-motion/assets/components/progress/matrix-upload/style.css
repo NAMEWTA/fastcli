@@ -1,0 +1,108 @@
+/* @part dot-progress */
+.mu-grid { position: relative; width: 100%; aspect-ratio: 64 / 8; pointer-events: none }
+.mu-grid canvas {
+  display: block; position: absolute; left: 50%; top: 50%; width: 143.75%; height: auto;
+  aspect-ratio: 92 / 52; transform: translate(-50%, -50%);
+}
+/* @end */
+/* @part upload-card */
+.mu-card {
+  width: var(--mu-width, min(100%,704px));
+  container-type: inline-size;
+  isolation: isolate;
+  position: relative;
+  font: 500 16px/1.25 "Segoe UI", system-ui, sans-serif;
+  color: #f2f5fa;
+}
+.mu-body {
+  padding: 4.55cqw 4.55cqw 5.5cqw;
+  border-radius: 3.45cqw;
+  box-shadow: inset 0 0 0 1px #ffffff0f;
+  background: #121318;
+}
+.mu-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 98%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: -44.45%;
+  transform: translate(var(--mu-edge,0%), -50%);
+  opacity: var(--mu-energy,0);
+  background: radial-gradient(closest-side, #3c77fc88, #214db738 52%, transparent);
+}
+.mu-head, .mu-stats { display: flex; align-items: center; justify-content: space-between }
+.mu-head { gap: 2.2cqw; margin-bottom: 4.5cqw }
+.mu-head svg {
+  box-sizing: border-box;
+  width: 7cqw;
+  padding: 1.65cqw;
+  flex: none;
+  border-radius: 1.7cqw;
+  fill: #438bff;
+  background: #1d2027;
+}
+.mu-head path { stroke: #1d2027; stroke-dasharray: .4 1.9; stroke-width: 1.4 }
+.mu-head div { margin-right: auto; min-width: 0; letter-spacing: -.032em }
+.mu-head strong, .mu-head span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.mu-head strong { font-size: max(12px,2.57cqw); font-weight: 650 }
+.mu-head span { font-size: max(10px,2.04cqw); color: #9b9fa9; margin-top: .2cqw }
+.mu-head button {
+  flex: none;
+  min-width: 18.2cqw;
+  min-height: max(32px,5.68cqw);
+  border: 0;
+  border-radius: 99px;
+  background: #f3f6f9;
+  color: #121318;
+  font: 650 max(12px,2.12cqw)/1 "Segoe UI",system-ui,sans-serif;
+  cursor: pointer;
+  padding: 0 2cqw;
+  touch-action: manipulation;
+  transition: background-color .16s, transform .14s;
+}
+.mu-head button:active { transform: scale(.96) }
+.mu-head button:focus-visible { outline: 2px solid #73b4ff; outline-offset: 4px }
+.mu-stats {
+  font: 500 max(10px,1.98cqw)/1.25 Consolas,monospace;
+  font-variant-numeric: tabular-nums;
+  color: #9398a3;
+  margin-top: 3.1cqw;
+}
+.mu-result { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.mu-card:is([data-state=loading],[data-state=done]) .mu-stats { color: #eaf1fe }
+.mu-card:is([data-state=loading],[data-state=done]) button {
+  text-align: right;
+  padding: 0;
+  background: transparent;
+  color: #f5f7ff;
+  font: 600 max(18px,4cqw)/1 Consolas,monospace;
+}
+.mu-card[data-state=loading] .mu-stats span:last-child { color: #6abaff }
+.mu-card[data-state=done] button { color: #60ebd6; font: 650 max(12px,2.45cqw)/1 "Segoe UI",system-ui,sans-serif }
+.mu-card[data-state=done] .mu-stats span:last-child { color: #60ebd6 }
+.mu-card[data-state=done] svg { fill: #60ebd6 }
+.mu-card[data-state=error] .mu-stats span:last-child { color: #ff9a8d }
+@container (width < 470px) {
+  .mu-head svg { width: 9cqw; padding: 2cqw }
+  .mu-head button { min-width: 23cqw }
+  .mu-stats { letter-spacing: -.04em }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mu-head button { transition: none }
+  .mu-head button:active { transform: none }
+}
+/* @end */
+
+body { margin: 0; background: #0b0c0f }
+.mu-demo { min-height: 100cqh; display: grid; place-items: center; overflow: hidden; background: #0b0c0f }
+.mu-demo:has(+ .mu-tools:not([hidden])) { min-height: calc(100cqh - 56px) }
+.mu-tools:not([hidden]) { display: flex; height: 56px; gap: 10px; justify-content: center; align-items: start; background: #0b0c0f }
+.mu-tools button {
+  padding: 9px 16px; border: 1px solid #ffffff33; border-radius: 24px; font: 14px/1.25 system-ui,sans-serif;
+  background: #181a20; color: #eee; cursor: pointer;
+}
+.mu-tools button:is(:hover,[aria-pressed=true]) { background: #344467; color: white }
+.mu-demo { grid-template-columns: 100%; --mu-width: min(91cqw, max(520px,65.2cqw), 760px, 147cqh) }

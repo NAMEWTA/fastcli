@@ -24,7 +24,7 @@
 | 查看或更新项目 Git 变更日志 | home-project-changelog 维护 `./website/changelogs/<repo-id>.json`，每仓一个文件保存任务、统计和成功区间 |
 | 构建或预览项目展示站，配置项目卡片、贡献榜与热力图 | home-website 使用 `./website/site.config.json` 保存展示设置，`./website/contributors.json` 保存已确认的账号映射。仅交付 `./website/dist/` |
 | 验证项目组合能否工作 | home-integrate；实际执行者保留联调原件 |
-| 入口、登记或链接异常 | home-doctor；只读检查并交原 owner 修复 |
+| 入口、登记或链接异常 | 先核对根、路径与安装状态。已装时用 `tools-doctor 只检查 Home`，修复交原 owner |
 
 ## 缺项与维护
 

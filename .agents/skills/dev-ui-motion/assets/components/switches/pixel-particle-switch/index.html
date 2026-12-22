@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>像素粒子主题开关</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="pp-demo">
+    <!-- @part pixel-theme-switch -->
+    <div class="pp-scene">
+      <!-- @part squircle-track -->
+      <button class="pp-track" type="button" role="switch" aria-checked="false" aria-label="浅色主题">
+        <span class="pp-thumb" aria-hidden="true">
+      <!-- @end -->
+          <!-- @part particle-glyph -->
+          <canvas class="pp-glyph" width="156" height="156" aria-hidden="true"></canvas>
+          <!-- @end -->
+      <!-- @part squircle-track -->
+        </span>
+      </button>
+      <!-- @end -->
+    </div>
+    <!-- @end -->
+    <footer class="pp-tools">
+      <button type="button" data-replay>重播</button>
+      <button type="button" data-show aria-pressed="false">演示节奏</button>
+    </footer>
+  </main>
+</body>
+</html>

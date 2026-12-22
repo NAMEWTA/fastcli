@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>点阵粒子上传进度</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="mu-demo">
+    <!-- @part upload-card -->
+    <section class="mu-card" lang="en" aria-label="File upload">
+      <div class="mu-body">
+        <div class="mu-head">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 1h6v1h2v2h2v11H3z M5 3v10h6V6H8V3z M6 8h2v2H6z" fill-rule="evenodd"/>
+          </svg>
+          <div><strong>brand-film-final.mov</strong><span>2.40 GB · 4K master</span></div>
+          <button type="button">Upload</button>
+        </div>
+        <!-- @part dot-progress -->
+        <div class="mu-grid" role="progressbar" aria-label="Upload progress" aria-valuenow="0">
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <!-- @end -->
+        <div class="mu-stats"><span>0.00 / 2.40 GB</span><span>Ready</span></div>
+        <span class="mu-result" role="status"></span>
+      </div>
+    </section>
+    <!-- @end -->
+  </main>
+  <footer class="mu-tools">
+    <button type="button" data-speed>实用节奏</button>
+    <button type="button" data-replay>原片回放</button>
+  </footer>
+</body>
+</html>

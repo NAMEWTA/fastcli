@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐位数字滚轮</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="mp-stage">
+<!-- @part sliding-number -->
+<div class="mp-sliding-number">
+  <small>曝光补偿</small>
+  <output aria-live="off"></output>
+  <input type="range" min="-20" max="120" value="9.9" step=".1" aria-label="曝光补偿">
+</div>
+<!-- @end -->
+</main>
+<footer class="mp-tools"><button type="button">重播</button><button type="button" aria-pressed="false">慢速演示</button></footer>
+</body>
+</html>

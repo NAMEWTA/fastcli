@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI 微动效组件库"
+  short_description: "查找和提取离线微动效，复刻粒子开关、液滴导航或局部反馈，适配项目"
+  default_prompt: "使用 $dev-ui-motion 检索与当前控件匹配的交互动效，读取实际 HTML、CSS 与 JS，按项目现有组件和主题适配并验证。"

@@ -7,6 +7,7 @@ import { linkState, elevate } from './links.mjs';
 import { earlyRoot, oldRoots, belongs, rewrite } from './paths.mjs';
 
 const retired = new Map([
+  ['home-doctor',['tools-doctor']],
   ['system-herdr-core',['tools-herdr-core']], ['system-herdr',[]], ['tools-herdr',[]],
   ['dev-deploy',['ops-deploy','ops-execute','ops-recover','dev-pr']],
   ['dev-figma-design',['dev-ui-design']],
@@ -120,9 +121,18 @@ export function run(args, api) {
     }
 
     const retiring = new Map();
+    const home = 'home-doctor';
+    let homeLink;
+    function aliasValue(kind,file = links + home) {
+      if (kind === 'valid') return fs.readlinkSync(f.full(file));
+      if (kind === 'placeholder') return f.digest(file);
+    }
     function fingerprint(name) {
       const dir = f.full(skills + name);
       const hash = createHash('sha256');
+      // 发布过的 Home 包只有三个文件和两个资源目录，额外的空目录也是定制。
+      if (name === home && (list(skills + name).length !== 3 || list(skills + name + '/scripts').length !== 1 ||
+          list(skills + name + '/references').length !== 1)) return;
       for (const file of api.regularFiles(dir)) {
         const rel = path.relative(dir,file).replaceAll('\\','/');
         f.inspect(skills + name + '/' + rel);
@@ -139,13 +149,15 @@ export function run(args, api) {
       if (retired.has(name)) {
         if (name.includes('herdr') && guarded.size) continue;
         const hash = present && fingerprint(name);
-        if ((present && !history[name]?.[hash]) || state(name) === 'conflict') {
+        const kind = state(name);
+        if (((present || name === home) && !history[name]?.[hash]) || kind === 'conflict') {
           note('旧入口需核对定制或来源 ' + name);
           continue;
         }
         for (const next of retired.get(name)) names.add(next);
         if (name !== 'system-herdr-core') retiring.set(name,hash);
-        if (retired.get(name).length) mappings.push([dir,skills + retired.get(name)[0]]);
+        if (name === home) homeLink = { kind, value:aliasValue(kind) };
+        else if (retired.get(name).length) mappings.push([dir,skills + retired.get(name)[0]]);
       } else if (known.has(name)) {
         if (present && (!manifest || !read(f.full(dir + '/SKILL.md')).split(/^-{3}\s*$/m)[1]?.split(/\r?\n/).some(line =>
           line.trim().replaceAll('"','').replaceAll("'","").match(/^name:\s*(.+)$/)?.[1] === name))) {
@@ -183,6 +195,34 @@ export function run(args, api) {
     }
     const safe = selected.filter(s => state(s.name) !== 'conflict');
     if (!safe.length) throw Error('没有可安全安装的入口，请先核对 Claude 冲突');
+    const expected = new Map();
+    if (retiring.has(home)) {
+      const replacement = safe.find(s => s.name === 'tools-doctor');
+      if (!replacement) {
+        note('新诊断入口冲突，保留旧入口 ' + home);
+        retiring.delete(home);
+      } else {
+        const source = projectFiles(replacement.source);
+        for (const file of ['SKILL.md','scripts/home.mjs','references/home.md']) {
+          if (!source.inspect(file)?.size) throw Error('新诊断包缺少 ' + file);
+          expected.set(skills + 'tools-doctor/' + file, source.digest(file));
+        }
+        report.Home只读入口 = skills + 'tools-doctor/scripts/home.mjs';
+      }
+    }
+    function verifyHome() {
+      if (state('tools-doctor') !== 'valid' || [...expected].some(([file,hash]) => f.digest(file) !== hash)) {
+        throw Error('新诊断入口未通过复验，保留旧入口 ' + home);
+      }
+      if (state(home) !== homeLink.kind || aliasValue(homeLink.kind) !== homeLink.value) throw Error('旧链接变化 ' + home);
+      if (fingerprint(home) !== retiring.get(home)) throw Error('旧包变化 ' + home);
+    }
+    function homeMode(file,hash) {
+      if (!retiring.has(home)) return;
+      if (/(?:^|\/)(?:archives?|history|materials|fixtures?|__fixtures__|snapshots?|__snapshots__|source|prototype|evidences?)\//i.test(file)) return;
+      if (belongs(file,hub + 'home')) return nav(file) === 'home' && template(file,hash) ? 'template' : 'protected';
+      return 'active';
+    }
     const guards = doctor.protect;
     doctor.protect = undefined;
     const cleanIgnore = installer.persistencePlan(safe,root,true).find(x => x.ignoreRules);
@@ -201,7 +241,7 @@ export function run(args, api) {
         const resumed = existing && !prior && /\.md$/i.test(dest) && !dest.startsWith('temp/') &&
           !dest.includes('/source/') && !dest.includes('/prototype/') && !dest.includes('/herdr') &&
           item.size < 8*1024*1024 && createHash('sha256').update(rewrite(read(f.full(file)), file,dest,mappings,
-            target => !!f.inspect(target),new Set())).digest('hex') === existing;
+            target => !!f.inspect(target),new Set(),homeMode(dest,hash))).digest('hex') === existing;
         if (resumed) item.resumed = existing;
         else {
           note('同名差异 ' + file + ' → ' + dest);
@@ -224,6 +264,7 @@ export function run(args, api) {
       if (ignore) api.applyPersistence([ignore],root);
       f.ignored(f.batch + '/check');
       for (const [name,hash] of placeholders) {
+        if (name === home) continue; // 与旧包一同保留至新入口和引用均已核实。
         if (!requested.includes(name) && !retiring.has(name) && !(name === 'system-herdr-core' && names.has('tools-herdr-core'))) continue;
         // 权限不足时原占位文本会恢复，按内容寻址以便再次尝试时复用。
         const folder = 'temp/skills-hub/backups/claude-placeholders/' + hash;
@@ -265,6 +306,7 @@ export function run(args, api) {
       }
       for (const [name,hash] of retiring) {
         if (!retired.get(name).every(n => state(n) === 'valid')) { note('保留旧入口 ' + name); continue; }
+        if (name === home) continue;
         const saved = f.batch + '/' + skills + name;
         if (hash && fingerprint(name) !== hash) throw Error('旧包变化 ' + name);
         if (state(name) === 'valid') {
@@ -285,12 +327,45 @@ export function run(args, api) {
       }
       const blocked = [...old].filter(([,item]) => item.blocked).map(([file]) => [file,file]);
       mappings.unshift(...blocked,...[...guarded].map(file => [file,file]));
-      const changed = repairReferences({f,paths,mappings,report,note,known,guarded,nav,dirs,root,api});
+      if (retiring.has(home)) {
+        if (state('tools-doctor') === 'valid') verifyHome();
+        else retiring.delete(home);
+      }
+      const changed = repairReferences({f,paths,mappings,report,note,known,guarded,nav,dirs,root,api,
+        homeMode:retiring.has(home) ? homeMode : undefined});
       for (const item of old.values()) if (item.resumed) changed.set(item.dest,item.resumed);
       if (domains.has('dev')) addIndexes(f,report);
       const verified = installer.prepare(safe,root);
       if (verified.actions.some(a => a.kind !== 'unchanged') || verified.persistence.some(e => e.action !== 'preserve')) {
         throw Error('安装复验仍有差异，保留来源');
+      }
+      if (retiring.has(home)) {
+        const saved = f.batch + '/' + skills + home;
+        const alias = links + home;
+        const staged = f.batch + '/' + alias;
+        f.ignored(saved);
+        f.parents(saved);
+        if (f.inspect(saved)) throw Error('备份被占用 ' + saved);
+        if (homeLink.kind !== 'missing') {
+          f.ignored(staged);
+          f.parents(staged);
+          if (f.inspect(staged,true)) throw Error('备份被占用 ' + staged);
+          if (homeLink.kind === 'valid') f.replace(staged + '.target',homeLink.value);
+        }
+        verifyHome();
+        // 同批暂存别名，原包移动失败时可直接还原，Windows 无需申请建链权限。
+        if (homeLink.kind !== 'missing') fs.renameSync(f.full(alias),f.full(staged));
+        try {
+          if (f.inspect(alias,true) || aliasValue(homeLink.kind,staged) !== homeLink.value) throw Error('旧链接变化 ' + home);
+          if (fingerprint(home) !== retiring.get(home)) throw Error('旧包变化 ' + home);
+          fs.renameSync(f.full(skills + home),f.full(saved));
+        } catch (error) {
+          if (homeLink.kind !== 'missing' && !f.inspect(alias,true)) fs.renameSync(f.full(staged),f.full(alias));
+          throw error;
+        }
+        if (homeLink.kind === 'valid') fs.unlinkSync(f.full(staged));
+        report.备份.push(f.batch);
+        report.已退役 = [home];
       }
       for (const [file,item] of old) {
         if (item.blocked) continue;
@@ -341,7 +416,7 @@ export function run(args, api) {
 }
 
 // 只检查项目当前使用的文本。原始证据、正式发布包和运行目录保持原字节。
-function repairReferences({f,paths,mappings,report,note,known,guarded,nav,dirs,root,api}) {
+function repairReferences({f,paths,mappings,report,note,known,guarded,nav,dirs,root,api,homeMode}) {
   const changed = new Map();
   const missing = new Set();
   const origins = new Map();
@@ -374,16 +449,22 @@ function repairReferences({f,paths,mappings,report,note,known,guarded,nav,dirs,r
       if (stat.size > 8*1024*1024 || stat.nlink !== 1) continue;
       const text = read(f.full(file));
       if (text.includes('\0') || text.includes('\uFFFD')) continue;
-      if (!origins.has(file) && !text.includes('../') && !/(?:\.agents|temp)[\\/]/.test(text)) continue;
+      if (!origins.has(file) && !text.includes('../') && !/(?:\.agents|temp)[\\/]/.test(text) &&
+          !(homeMode && text.includes('home-doctor'))) continue;
       const hash = createHash('sha256').update(text).digest('hex');
+      const mode = homeMode?.(file,hash);
+      if (!mappings.length && !mode) continue;
       const next = rewrite(text,origins.get(file) ?? file,file,mappings,
-        target => !!f.inspect(target),missing);
+        target => !!f.inspect(target),missing,mode);
+      if (mode && /(?<![\w-])home-doctor(?![\w-])/.test(next)) {
+        note((mode === 'protected' ? '保留 Home 正文，请按授权核实 ' : '旧诊断引用待核实 ') + file + ' → tools-doctor 只检查 Home');
+      }
       if (next === text) continue;
       changed.set(file,f.replace(file,next,hash));
       report.修链++;
     }
   }
-  if (mappings.length) visit('');
+  if (mappings.length || homeMode) visit('');
   for (const item of missing) note('引用待核实 ' + item);
   return changed;
 }

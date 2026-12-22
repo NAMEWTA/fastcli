@@ -1,0 +1,30 @@
+body { margin:0; background:linear-gradient(135deg,#d3e5e1,#e1ddea); }
+.mp-stage { position:absolute; inset:0; display:grid; place-items:center; container-type:size; background:linear-gradient(135deg,#d3e5e1,#e1ddea); overflow:hidden; }
+body:has(.mp-tools:not([hidden])) .mp-stage { bottom:56px; }
+.mp-tools:not([hidden]) { position:fixed; inset:auto 0 0; height:56px; display:flex; align-items:center; justify-content:center; gap:8px; background:white; }
+.mp-tools button { font:14px system-ui; background:#f0f1f3; color:#24252a; border:0; border-radius:9px; padding:10px 18px; cursor:pointer; }
+.mp-tools [aria-pressed=true] { background:#222; color:white; }
+/* @part dock */
+.mp-dock {
+  position:relative;
+  color:#202127;
+  font:400 clamp(10px,min(3.6cqw,5.35cqh),24px)/1.45 system-ui, "Microsoft YaHei", sans-serif;
+  &, & * { box-sizing:border-box; }
+  & button, & input { color:inherit; font:inherit; }
+  & button { display:inline-flex; align-items:center; justify-content:center; border:0; background:none; padding:0; cursor:pointer; }
+  & button:disabled { cursor:default; }
+  & :focus-visible { outline:2px solid #4689ff; outline-offset:3px; }
+  & svg { display:block; flex:none; }
+  & svg:not(.art) { width:1.25em; height:1.25em; }
+  padding-top:3em;
+  & .panel { display:flex; align-items:flex-end; gap:.42em; height:4em; padding:0 .75em .75em; background:#ffffffb0; border-radius:1.25em; box-shadow:0 .9em 2em #2f374721,inset 0 0 0 1px #fffd; }
+  & button { position:relative; width:var(--size,2.5em); height:var(--size,2.5em); border-radius:26%; background:var(--tile); color:white; transition:width calc(.17s * var(--mp-rate)),height calc(.17s * var(--mp-rate)); }
+  & button svg:not(.art) { width:52%; height:52%; }
+  & [aria-pressed=true]::after { content:""; position:absolute; bottom:-.5em; width:.26em; height:.26em; border-radius:50%; background:#30323b; }
+  & span { position:absolute; bottom:100%; white-space:nowrap; font-size:.78em; padding:.35em .65em; background:#25252a; border-radius:.65em; opacity:0; pointer-events:none; transition:all calc(.2s * var(--mp-rate)); }
+  & .near span, & :focus-visible span { opacity:1; transform:translateY(-.8em); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mp-dock, .mp-dock * { animation:none !important; transition:none !important; }
+}
+/* @end */

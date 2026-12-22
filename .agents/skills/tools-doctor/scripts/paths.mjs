@@ -19,9 +19,27 @@ roots.push([earlyRoot + '/system', '.agents/skills-hub/system']);
 export const oldRoots = roots;
 export const belongs = (file, root) => file === root || file.startsWith(root + '/');
 
-export function rewrite(text, before, after, mappings, exists, missing) {
+// 两个包都有 scripts/doctor.mjs，只有旧脚本是只读的。只认发布包的确切目标。
+const homeTargets = new Map();
+const tools = '.agents/skills/tools-doctor';
+for (const root of ['.agents/skills/home-doctor', '.claude/skills/home-doctor']) {
+  homeTargets.set(root + '/scripts/doctor.mjs', tools + '/scripts/home.mjs');
+  homeTargets.set(root + '/references/diagnosis.md', tools + '/references/home.md');
+  homeTargets.set(root + '/SKILL.md', tools + '/references/home.md');
+  homeTargets.set(root, tools);
+}
+
+export function rewrite(text, before, after, mappings, exists, missing, home) {
+  if (home === 'protected') home = undefined;
   const posix = path.posix;
-  const map = file => {
+  const md = /\.mdx?$/i.test(before);
+  const map = (file, directory = false) => {
+    if (home) {
+      const target = homeTargets.get(file.replace(/\/$/,''));
+      // 只迁移说明中的独立目录。脚本可能在别处拼接旧文件名。
+      if (target === tools) return directory ? target + (file.endsWith('/') ? '/' : '') : file;
+      if (target && !file.endsWith('/')) return target;
+    }
     const match = mappings.find(([from]) => belongs(file, from));
     return match ? match[1] + file.slice(match[0].length) : file;
   };
@@ -33,7 +51,7 @@ export function rewrite(text, before, after, mappings, exists, missing) {
     try { decoded = markdown ? decodeURIComponent(raw) : raw; } catch { return value; }
     const source = posix.normalize(posix.join(posix.dirname(before), decoded.replaceAll('\\','/'))).replace(/\/$/, '');
     if (source === '..' || source.startsWith('../')) return value;
-    const target = map(source);
+    const target = map(source,markdown);
     if (mappings.some(([from,to]) => from === to && belongs(source,from))) return value;
     if (target === source && before === after) return value;
     if (target === '..' || !target || !exists(target)) {
@@ -47,20 +65,33 @@ export function rewrite(text, before, after, mappings, exists, missing) {
     else if (raw.includes('\\')) result = result.replaceAll('/','\\');
     return result + tail;
   }
-  const md = /\.mdx?$/i.test(before);
-  const literal = /(^|[\s"'~\x60(=])(\.\/)?((?:\.agents|temp)[\\/][a-zA-Z0-9._\\/-]+)/g;
+  const literal = /(^|[\s"'~\x60(=])(\.[\\/])?((?:\.agents|\.claude|temp)[\\/][a-zA-Z0-9._\\/-]+)/g;
   return text.replace(/(?:^ *\x60{3}[\s\S]*?^ *\x60{3}[^\n]*|\]\([^\n)]*\)|(?:href|src)=["'][^"'\n]+["']|[^\n]+?)(?=\n|$)/gm, line => {
-    if (md && line.trimStart().startsWith('\x60\x60\x60')) return line;
-    return line.replace(/(\]\(|(?:href|src)=["'])([^"'\s)]+)|(["'\x60])((?:\.\.[\\/])+[^"'\x60\n]+)\3|(?:^|[\s"'~\x60(=])(?:\.\/)?(?:\.agents|temp)[\\/][a-zA-Z0-9._\\/-]+/g,
-      (whole, start, value, quote, rel) => {
+    const fenced = md && line.trimStart().startsWith('\x60\x60\x60');
+    if (fenced && !home) return line;
+    if (home && md && !fenced) {
+      // 只迁明确调用和原样发布的 Home 导航，叙述中的旧名称交项目核实。
+      line = line.replace(/(^\s*|\x60)([$/]?)home-doctor(?=\x60|\s*$)/g,'$1$2tools-doctor 只检查 Home');
+      if (home === 'template') line = line.replace(/home-doctor(?= (?:只读)?诊断|；只读检查)/,'tools-doctor 只检查 Home');
+    }
+    const next = line.replace(/(\]\(|(?:href|src)=["'])([^"'\s)]+)|(["'\x60])((?:\.\.[\\/])+[^"'\x60\n]+)\3|(^|[\s"'~\x60(=])((?:\.\.[\\/])+[a-zA-Z0-9._\\/-]+)|(?:^|[\s"'~\x60(=])(?:\.[\\/])?(?:\.agents|\.claude|temp)[\\/][a-zA-Z0-9._\\/-]+/g,
+      (whole, start, value, quote, rel, lead, unquoted) => {
+        if (fenced && (!whole.includes('home-doctor') || !whole.includes('doctor.mjs'))) return whole;
+        if (unquoted) return home && unquoted.includes('home-doctor') ? lead + relative(unquoted,false) : whole;
         if (start) return start + relative(value, true);
         if (quote) return quote + relative(rel, false) + quote;
         return whole.replace(literal, (original, prefix, dot, file) => {
           const normalized = file.replaceAll('\\','/');
-          const target = map(normalized);
+          const directory = md && !fenced && (line.trim() === original.trim() ||
+            (prefix === '\x60' && line.includes(original + '\x60')));
+          const target = map(normalized,directory);
           if (target === normalized) return original;
           return prefix + (dot ?? '') + (file.includes('\\') ? target.replaceAll('/','\\') : target);
         });
       });
+    if (!home || next === line) return next;
+    if (md && !fenced) return next.replace(/\[home-doctor\](?=\((?:[^)\n]*\/)?tools-doctor\/(?:references\/home\.md|scripts\/home\.mjs)(?:[?#][^)]*)?\))/g,
+      '[tools-doctor 只检查 Home]');
+    return next;
   });
 }

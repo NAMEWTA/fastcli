@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>按钮展开编辑浮层</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="mp-stage">
+<!-- @part morphing-popover -->
+<div class="mp-morphing-popover">
+  <button type="button" class="launch" aria-expanded="false" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>写便签</span></button>
+  <section role="dialog" aria-label="编辑便签" inert>
+    <textarea rows="3" aria-label="便签内容" placeholder="写下你的想法…"></textarea>
+    <div>
+      <button type="button" class="close">取消</button>
+      <button type="button" class="save">保存</button>
+    </div>
+  </section>
+</div>
+<!-- @end -->
+</main>
+<footer class="mp-tools"><button type="button">重播</button><button type="button" aria-pressed="false">慢速演示</button></footer>
+</body>
+</html>

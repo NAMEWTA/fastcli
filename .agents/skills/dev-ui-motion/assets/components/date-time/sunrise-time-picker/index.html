@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>日出时间选择器</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="wake-demo">
+    <!-- @part shell -->
+    <section class="wake" lang="en" aria-label="Morning routine">
+      <!-- @part resting-transition -->
+      <header class="wake-head">
+        <div class="wake-mode">
+          <span><svg viewBox="0 0 32 32"><path d="M5 24h22M9 29h14M8 20a8 8 0 0 1 16 0M16 3v4M3 10l3 3m20 0 3-3"/></svg>Wake up</span>
+          <span><svg viewBox="0 0 32 32"><path d="M28 19A12 12 0 0 1 13 4a12 12 0 1 0 15 15Z"/></svg>Resting</span>
+        </div>
+        <span class="wake-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <button type="button" role="switch" aria-label="Enable wake routine" aria-checked="true"></button>
+      </header>
+      <!-- @end -->
+      <div class="wake-readout">
+        <!-- @part rolling-digits -->
+        <span class="roll-digits">7:15</span>
+        <!-- @end -->
+        <span>AM</span>
+        <div class="wake-early">Light starts<strong data-offset="30">6:45 AM</strong></div>
+      </div>
+      <!-- @part arc-slider -->
+      <div class="wake-arc">
+        <svg viewBox="0 0 600 200" aria-hidden="true"></svg>
+        <span class="wake-guide"></span>
+        <!-- @part glowing-orb -->
+        <span class="wake-orb" aria-hidden="true"></span>
+        <!-- @end -->
+        <input aria-label="Wake up time" type="range" min="300" max="540" step="5" value="435" aria-valuetext="7:15 AM">
+      </div>
+      <!-- @end -->
+      <!-- @part light-sweep -->
+      <div class="wake-beam" aria-hidden="true"></div>
+      <!-- @end -->
+      <!-- @part linked-values -->
+      <div class="wake-devices">
+        <div>
+          <svg viewBox="0 0 32 32"><path d="M5 6h22v3H5zM5 12h22v3H5zM5 18h22v3H5zM18 21v6m4-6v4"/></svg>
+          Blinds<strong data-offset="30">6:45 AM</strong>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32"><path d="M10 5h12l5 15H5zM16 20v6m-6 0h12"/></svg>
+          Bedside<strong data-offset="15">7:00 AM</strong>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32"><path d="M12 23V9l14-4v15M12 13l14-4"/><ellipse cx="8" cy="23" rx="4" ry="3"/><ellipse cx="22" cy="20" rx="4" ry="3"/></svg>
+          Chimes<strong data-offset="0">7:15 AM</strong>
+        </div>
+      </div>
+      <!-- @end -->
+    </section>
+    <!-- @end -->
+  </main>
+  <footer class="wake-controls">
+    <button type="button" data-replay>↻ 原片回放</button>
+    <button type="button" data-speed aria-pressed="false">实用节奏</button>
+  </footer>
+</body>
+</html>

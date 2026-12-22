@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>微动效组件库</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script src="catalog.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 24 12 12m0 15L21 9m0 18L30 9m-1 15 3-6" stroke-linecap="round" stroke-width="4" stroke="currentColor" fill="none"/></svg>
+        <h1>微动效组件库</h1>
+        <output id="count" aria-live="polite"></output>
+      </div>
+      <search>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input type="search" aria-label="搜索组件、动效或关键词" placeholder="搜索组件、动效或关键词">
+        </label>
+      </search>
+    </div>
+  </header>
+  <main>
+    <nav class="categories" aria-label="组件分类"></nav>
+    <div id="list"></div>
+    <div id="empty" hidden>
+      <p>没有匹配的组件。</p>
+      <button type="button">显示全部</button>
+    </div>
+  </main>
+  <template id="card">
+    <article>
+      <div class="preview">
+        <span class="placeholder" aria-hidden="true">预览加载中…</span>
+      </div>
+      <div class="info">
+        <div><small></small><h2></h2></div>
+        <button class="replay" type="button" title="重播动效">↻</button>
+        <a class="standalone" target="_blank" rel="noopener" title="独立打开">↗</a>
+        <button class="open" type="button">详情</button>
+      </div>
+      <p class="desc" hidden></p>
+      <div class="tags" hidden></div>
+    </article>
+  </template>
+  <dialog closedby="any" aria-labelledby="name">
+    <div class="dialog-bar">
+      <h2 id="name"></h2>
+      <button class="close" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="detail">
+      <div>
+        <div class="preview">
+          <span class="placeholder" aria-hidden="true">预览加载中…</span>
+        </div>
+        <div class="tools">
+          <button class="replay" type="button">↻ 重播动效</button>
+          <button class="tempo" type="button" aria-pressed="false">实用节奏</button>
+          <a class="standalone" target="_blank" rel="noopener">独立打开 ↗</a>
+        </div>
+      </div>
+      <aside>
+        <p id="about"></p>
+        <p id="adapt"></p>
+        <h3>源码目录</h3>
+        <div class="cmd">
+          <code id="folder"></code>
+          <button class="copy" type="button" aria-label="复制源码目录">复制</button>
+        </div>
+        <h3>提取代码</h3>
+        <p class="hint">在技能根目录运行，独立 HTML / CSS / JS，可迁入任意框架。</p>
+        <div id="parts"></div>
+      </aside>
+    </div>
+  </dialog>
+</body>
+</html>
