@@ -3,7 +3,7 @@
 
 - [按钮与操作](categories/buttons.md) · 环绕描边流光、多色光晕、磁吸按钮
 - [卡片与面板](categories/cards.md) · 详情展收卡、分层渐进模糊、指针聚光、透视倾斜卡片
-- [日期与时间](categories/date-time.md) · 日出弧形时间选择器
+- [日期与时间](categories/date-time.md) · 昼夜弧形时间选择器
 - [提示与反馈](categories/feedback.md) · 日常微交互 36 例、404 图形跳跃换位
 - [拖拽与手势](categories/gestures.md) · 拖动对比图
 - [输入与表单](categories/inputs.md) · 搜索工具栏变形

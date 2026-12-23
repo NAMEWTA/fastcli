@@ -3,65 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>日出时间选择器</title>
+  <title>昼夜弧形时间选择器</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <main class="wake-demo">
     <!-- @part shell -->
-    <section class="wake" lang="en" aria-label="Morning routine">
-      <!-- @part resting-transition -->
+    <section class="wake" aria-label="提醒时间" data-phase="night">
       <header class="wake-head">
-        <div class="wake-mode">
-          <span><svg viewBox="0 0 32 32"><path d="M5 24h22M9 29h14M8 20a8 8 0 0 1 16 0M16 3v4M3 10l3 3m20 0 3-3"/></svg>Wake up</span>
-          <span><svg viewBox="0 0 32 32"><path d="M28 19A12 12 0 0 1 13 4a12 12 0 1 0 15 15Z"/></svg>Resting</span>
-        </div>
+        <svg class="wake-symbol" viewBox="0 0 24 24" aria-hidden="true">
+          <path data-sky="night" d="M21 12.5a9 9 0 1 1-9.5-9.5.5.5 0 0 1 .4.8 6 6 0 0 0 8.3 8.3.5.5 0 0 1 .8.4Z"/>
+          <path data-sky="morning" d="M12 2v8M8 6l4-4 4 4M5 11l1.5 1.5M18 12.5l1.5-1.5M2 18h2m16 0h2M2 22h20M8 18a4 4 0 0 1 8 0"/>
+          <path data-sky="day" d="M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0M2 12h2m16 0h2M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          <path data-sky="evening" d="M12 2v8M8 6l4 4 4-4M5 11l1.5 1.5M18 12.5l1.5-1.5M2 18h2m16 0h2M2 22h20M8 18a4 4 0 0 1 8 0"/>
+        </svg>
+        <strong class="wake-period"></strong>
         <span class="wake-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        <button type="button" role="switch" aria-label="Enable wake routine" aria-checked="true"></button>
-      </header>
-      <!-- @end -->
-      <div class="wake-readout">
-        <!-- @part rolling-digits -->
-        <span class="roll-digits">7:15</span>
+        <!-- @part snap-switch -->
+        <label class="wake-snap">
+          <span></span><input type="checkbox" role="switch" aria-label="按 5 分钟吸附" checked>
+        </label>
         <!-- @end -->
-        <span>AM</span>
-        <div class="wake-early">Light starts<strong data-offset="30">6:45 AM</strong></div>
+      </header>
+      <div class="wake-readout">
+        <div class="wake-time">
+          <!-- @part rolling-digits -->
+          <span class="roll-digits"></span>
+          <!-- @end -->
+          <input type="text" required maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" aria-label="精确时间（24 小时，HH:mm）" autocomplete="off" spellcheck="false">
+        </div>
+        <button type="button" data-by="-60" aria-label="提前一小时" title="提前一小时"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" data-by="60" aria-label="推后一小时" title="推后一小时"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
       <!-- @part arc-slider -->
       <div class="wake-arc">
-        <svg viewBox="0 0 600 200" aria-hidden="true"></svg>
-        <span class="wake-guide"></span>
+        <svg class="wake-orbit" viewBox="0 0 600 200" fill="none" aria-hidden="true"></svg>
+        <div class="wake-labels" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <div class="wake-guide" aria-hidden="true"></div>
         <!-- @part glowing-orb -->
-        <span class="wake-orb" aria-hidden="true"></span>
+        <div class="wake-point" aria-hidden="true">
+          <div class="wake-orb">
+            <svg viewBox="0 0 32 32"><path d="M25.2 21A12.3 12.3 0 0 1 11 6.6 11.7 11.7 0 1 0 25.2 21Z M21 3l1.15 4.1L26 8.4l-3.85 1.2L21 14l-1.1-4.4L16 8.4l3.9-1.3Z"/></svg>
+          </div>
+        </div>
         <!-- @end -->
-        <input aria-label="Wake up time" type="range" min="300" max="540" step="5" value="435" aria-valuetext="7:15 AM">
+        <input type="range" min="0" max="1439" step="1" value="140" aria-label="全天时间">
       </div>
       <!-- @end -->
       <!-- @part light-sweep -->
       <div class="wake-beam" aria-hidden="true"></div>
       <!-- @end -->
       <!-- @part linked-values -->
-      <div class="wake-devices">
-        <div>
-          <svg viewBox="0 0 32 32"><path d="M5 6h22v3H5zM5 12h22v3H5zM5 18h22v3H5zM18 21v6m4-6v4"/></svg>
-          Blinds<strong data-offset="30">6:45 AM</strong>
-        </div>
-        <div>
-          <svg viewBox="0 0 32 32"><path d="M10 5h12l5 15H5zM16 20v6m-6 0h12"/></svg>
-          Bedside<strong data-offset="15">7:00 AM</strong>
-        </div>
-        <div>
-          <svg viewBox="0 0 32 32"><path d="M12 23V9l14-4v15M12 13l14-4"/><ellipse cx="8" cy="23" rx="4" ry="3"/><ellipse cx="22" cy="20" rx="4" ry="3"/></svg>
-          Chimes<strong data-offset="0">7:15 AM</strong>
-        </div>
+      <div class="wake-shortcuts">
+        <button type="button" data-by="-15"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9c-3 0-5 1-9 5M3 3v5h5"/></svg><span>−15 分<strong></strong></span></button>
+        <button type="button" data-by="hour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>整点<strong></strong></span></button>
+        <button type="button" data-by="15"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c3 0 5 1 9 5M21 3v5h-5"/></svg><span>+15 分<strong></strong></span></button>
       </div>
       <!-- @end -->
     </section>
     <!-- @end -->
   </main>
   <footer class="wake-controls">
-    <button type="button" data-replay>↻ 原片回放</button>
+    <button type="button" data-replay>↻ 回放昼夜</button>
     <button type="button" data-speed aria-pressed="false">实用节奏</button>
   </footer>
 </body>

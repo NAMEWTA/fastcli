@@ -1,10 +1,8 @@
 /* @part rolling-digits */
-// 传入已格式化字符串和整项变化方向，冒号、小数点与未变的位保持静止。
-function rollDigits(root, text, direction = 1, ms = 220) {
+// 旧字放在格外，不改变读数。反向时从上一段已经走过的距离接手，不排队。
+function rollDigits(root, text, direction = 1, ms = 155) {
   text = String(text);
-  const canRoll = direction && ms > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cells = [...root.children];
-  if (cells.length !== text.length) {
+  if (root.children.length !== text.length) {
     root.replaceChildren(...Array.from(text, value => {
       const cell = document.createElement('span');
       cell.textContent = value;
@@ -12,227 +10,295 @@ function rollDigits(root, text, direction = 1, ms = 220) {
     }));
     return;
   }
-  cells.forEach((cell, i) => {
-    const previous = cell.firstChild.nodeValue;
-    if (previous === text[i]) return;
-    const carry = cell.getBoundingClientRect().top - root.getBoundingClientRect().top;
-    cell.getAnimations().forEach(animation => animation.cancel());
+  const animate = direction && ms > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [...root.children].forEach((cell, i) => {
+    const old = cell.textContent;
+    if (old === text[i] && animate) return;
+    const previous = cell.getAnimations()[0];
+    const progress = previous?.effect.getComputedTiming().progress ?? 1;
+    previous?.cancel();
+    delete cell.dataset.old;
+    if (old === text[i]) return;
     cell.textContent = text[i];
-    if (!canRoll || !/^[0-9]$/.test(text[i])) return;
-    const old = document.createElement('i');
-    old.setAttribute('aria-hidden', 'true');
-    old.textContent = previous;
-    const distance = Math.sign(direction) * cell.offsetHeight;
-    old.style.transform = 'translateY(' + -distance + 'px)';
-    cell.append(old);
-    const start = Math.sign(distance) * Math.min(Math.abs(distance), Math.max(0, Math.abs(distance) + Math.sign(distance) * carry));
-    const motion = cell.animate([{ transform: 'translateY(' + start + 'px)' }, { transform: 'translateY(0)' }],
-      { duration: ms, easing: 'cubic-bezier(.22,.65,.22,1)' });
-    motion.onfinish = () => old.remove();
+    if (!animate || !/\d/.test(text[i])) return;
+    const distance = Math.sign(direction) * 100;
+    cell.dataset.old = old;
+    cell.style.setProperty('--offset', -distance + '%');
+    const motion = cell.animate([
+      { transform: `translateY(${distance * Math.max(.25, progress)}%)` },
+      { transform: 'translateY(0)' }
+    ], { duration: ms, easing: 'cubic-bezier(.22,.65,.22,1)' });
+    motion.onfinish = () => { delete cell.dataset.old; };
   });
 }
 /* @end */
 
-/* @part linked-values */
-function wakeTime(minutes) {
-  const hour = Math.floor(minutes / 60);
-  return (hour % 12 || 12) + ':' + String(minutes % 60).padStart(2, '0') + (hour < 12 ? ' AM' : ' PM');
+/* @part snap-switch */
+function mountSnap(label) {
+  const input = label.querySelector('input');
+  const step = () => input.checked ? 5 : 1;
+  const update = () => { label.querySelector('span').textContent = step() + ' 分钟'; };
+  update();
+  input.addEventListener('change', update);
+  return { step, destroy() { input.removeEventListener('change', update); } };
 }
-function linkWakeValues(root, minutes, enabled) {
-  for (const label of root.querySelectorAll('[data-offset]')) {
-    const display = enabled ? wakeTime(minutes - Number(label.dataset.offset)) :
-      label.closest('.wake-early') ? 'Paused' : 'Off';
-    if (label.textContent !== display) label.textContent = display;
+/* @end */
+
+/* @part linked-values */
+/* @part arc-slider */
+function wakeTime(minutes) {
+  return [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, '0')).join(':');
+}
+/* @end */
+
+function linkWakeValues(root, minutes) {
+  for (const button of root.querySelectorAll('button[data-by]')) {
+    const by = button.dataset.by;
+    const target = by === 'hour' ? minutes - minutes % 60 : minutes + Number(by);
+    button.disabled = target < 0 || target >= 1440;
+    button.dataset.target = target;
+    const preview = button.querySelector('strong');
+    if (!preview) continue;
+    preview.textContent = button.disabled ? '—' : wakeTime(target);
+    const action = by === 'hour' ? '整点' : `${target < minutes ? '提前' : '推后'} ${Math.abs(by)} 分`;
+    button.setAttribute('aria-label', action + ' ' + (button.disabled ? '超出当天' : preview.textContent));
   }
 }
 /* @end */
 
 /* @part arc-slider */
-// 使用线性的小时刻度。曲线高度由横坐标决定，避免沿弧长移动导致中点附近的时间偏移。
-function mountArc(arc, onValue) {
+const wakePhases = [
+  [0, 'night', '夜间'], [360, 'morning', '上午'], [720, 'day', '下午'],
+  [1020, 'evening', '傍晚'], [1140, 'night', '夜间']
+];
+const wakeX = t => 30 + 540 * t;
+const wakeY = t => 146 - 90 * Math.sin(Math.PI * t);
+
+// 弧线、光束和尺各画一次。每小时等宽，24 只是右边界，不产生次日时间。
+function drawWakeRuler(svg) {
+  const id = 'wake-' + Math.random().toString(36).slice(2);
+  let curve = '', rays = '', hours = '', quarters = '';
+  for (let i = 0; i <= 216; i++) {
+    const t = i / 216;
+    const point = `${wakeX(t).toFixed(2)} ${wakeY(t).toFixed(2)}`;
+    curve += (i ? 'L' : 'M') + point;
+    const length = (i % 9 ? 13 : 24) * (.3 + .7 * Math.sin(Math.PI * t));
+    rays += `M${point}v${length.toFixed(2)}`;
+  }
+  for (let i = 0; i <= 96; i++) {
+    const tick = `M${wakeX(i / 96)} 168v-${i % 24 === 0 ? 21 : i % 4 === 0 ? 12 : 6}`;
+    if (i % 4) quarters += tick;
+    else hours += tick;
+  }
+  svg.innerHTML = `<defs><linearGradient id="${id}">
+    <stop stop-color="#9882ff" stop-opacity=".38"/><stop offset=".16" stop-color="#de9aff"/>
+    <stop offset=".32" stop-color="#ffa9ab"/><stop offset=".5" stop-color="#fff5c5"/>
+    <stop offset=".65" stop-color="#ffc297"/><stop offset=".82" stop-color="#c6a4ff"/>
+    <stop offset="1" stop-color="#879cff" stop-opacity=".32"/>
+    </linearGradient></defs>
+    <path d="${rays}" stroke="url(#${id})" opacity=".28"/>
+    <path d="${curve}" stroke="url(#${id})" stroke-width="8" opacity=".55" style="filter:blur(6px)"/>
+    <path d="${curve}" stroke="url(#${id})" stroke-width="2.3"/>
+    <path d="${quarters}" stroke="currentColor" stroke-width="1.5" opacity=".32"/>
+    <path d="${hours}" stroke="currentColor" stroke-width="1.9" opacity=".72"/>`;
+}
+
+function mountArc(arc, onValue, step = () => 5) {
   const input = arc.querySelector('input');
-  const svg = arc.querySelector('svg');
-  const min = +input.min, max = +input.max, step = +input.step;
-  const uid = 'dawn-' + Math.random().toString(36).slice(2);
-  const curve = t => 148 - 88 * Math.sin(Math.PI * t);
-  const line = (x, y, length, opacity) => `<path d="M${x} ${y}v${length}" stroke="#fff" opacity="${opacity}"/>`;
-  const ticks = Array.from({length: 97}, (_, i) => {
-    const t = i/96, x = 16 + 568*t, height = i%24 ? (i%6 ? 5 : 10) : 18;
-    const label = i%24 ? '' : `<text x="${x}" y="197" fill="#bcbec0" font-size="15" text-anchor="middle">${String((min+t*(max-min))/60).padStart(2,'0')}</text>`;
-    return line(x,165,-height,i%24 ? .25 : .72) + label;
-  }).join('');
-  const d = Array.from({length: 161}, (_,i) => (i ? 'L' : 'M') + (16+568*i/160) + ' ' + curve(i/160)).join('');
-  const rays = Array.from({length: 241}, (_,i) =>
-    line(16+568*i/240, curve(i/240), (i%10 === 0 ? 22 : 12) * (.32+.68*Math.sin(Math.PI*i/240)), i%10 ? .15 : .33)).join('');
-  svg.innerHTML = `<defs><linearGradient id="${uid}">
-    <stop stop-color="#bc83fb" stop-opacity=".18"/><stop offset=".16" stop-color="#ef9ac1"/>
-    <stop offset=".43" stop-color="#ffddbb"/><stop offset=".55" stop-color="#fff9d9"/>
-    <stop offset=".82" stop-color="#d9a0ff"/><stop offset="1" stop-color="#aa81ff" stop-opacity=".15"/>
-    </linearGradient></defs>${ticks}
-    <g>${rays}
-      <path d="${d}" stroke="url(#${uid})" stroke-width="6" style="filter:blur(6px)"/>
-      <path d="${d}" stroke="url(#${uid})" stroke-width="2"/>
-    </g>`;
-  const track = svg.querySelector('g');
-  let pointer = null, current = +input.value;
+  const forced = matchMedia('(forced-colors: active)');
   const events = new AbortController();
-  function draw(raw, lift = 1) {
-    const t = Math.min(1, Math.max(0, (raw-min)/(max-min)));
-    const value = Math.round(t*(max-min)/step)*step + min;
-    const x = 16+568*t, y = 148 + (curve(t)-148)*lift;
-    arc.style.setProperty('--slope', (-26 * Math.cos(Math.PI*t)) + 'deg');
-    arc.style.setProperty('--x', x/6+'%');
-    arc.style.setProperty('--y', y/2+'%');
-    track.setAttribute('transform', `translate(0 ${148*(1-lift)}) scale(1 ${lift})`);
-    if (value !== current) {
-      input.value = value;
-      current = value;
-      onValue(value);
-    }
+  const listen = (node, type, fn) => node.addEventListener(type, fn, { signal: events.signal });
+  const last = Number(input.max);
+  const fractionOfDay = minutes => minutes === last ? 1 : minutes / 1440;
+  let pointer = null, beforeDrag, current;
+  drawWakeRuler(arc.querySelector('.wake-orbit'));
+
+  function place(t) {
+    arc.style.setProperty('--x', wakeX(t) / 6 + '%');
+    arc.style.setProperty('--y', wakeY(t) / 2 + '%');
+    arc.style.setProperty('--slope', Math.atan(-Math.PI / 6 * Math.cos(Math.PI * t)) + 'rad');
+  }
+  function draw(minutes, animate = true, fraction) {
+    const next = Math.min(last, Math.max(0, Math.round(minutes)));
+    place(fraction ?? fractionOfDay(next));
+    if (next === current && fraction !== undefined) return;
+    const previous = current;
+    current = next;
+    input.value = next;
+    const [, phase, label] = wakePhases.findLast(([start]) => next >= start);
+    if (arc.dataset.phase !== phase) arc.dataset.phase = phase;
+    input.setAttribute('aria-valuetext', label + ' ' + wakeTime(next));
+    onValue(next, animate ? next - previous : 0, phase, label);
+  }
+  function notify(type) {
+    input.dispatchEvent(new Event(type, { bubbles: true }));
+  }
+  function commit(minutes) {
+    const previous = current;
+    draw(minutes);
+    if (current !== previous) { notify('input'); notify('change'); }
   }
   function move(e) {
     if (pointer !== e.pointerId) return;
     const rect = arc.getBoundingClientRect();
-    const fraction = ((e.clientX-rect.left)/rect.width*600 - 16)/568;
-    const before = current;
-    draw(min+fraction*(max-min));
-    if (before !== current) input.dispatchEvent(new Event('input', { bubbles: true }));
+    const t = Math.max(0, Math.min(1, ((e.clientX - rect.left) / rect.width - .05) / .9));
+    const previous = current, unit = step();
+    const minutes = Math.round(t * 1440 / unit) * unit;
+    draw(minutes, true, t);
+    if (current !== previous) notify('input');
   }
   function release(e) {
-    if (pointer === null || (e && e.pointerId !== pointer)) return;
-    if (arc.hasPointerCapture(pointer)) arc.releasePointerCapture(pointer);
+    if (pointer === null || (e && pointer !== e.pointerId)) return;
+    const accepted = e?.type === 'pointerup';
+    if (accepted) move(e);
+    const id = pointer;
     pointer = null;
-    draw(current);
-    if (e?.type === 'pointerup') input.dispatchEvent(new Event('change', { bubbles: true }));
+    if (arc.hasPointerCapture(id)) arc.releasePointerCapture(id);
+    if (accepted) {
+      place(fractionOfDay(current));
+      if (current !== beforeDrag) notify('change');
+    } else {
+      const changed = current !== beforeDrag;
+      draw(beforeDrag, false);
+      if (changed && e) notify('input');
+    }
   }
-  const listen = (node, type, fn) => node.addEventListener(type, fn, { signal: events.signal });
-  listen(arc,'pointerdown', e => {
-    if (input.disabled || pointer !== null || e.button !== 0) return;
+  listen(arc, 'pointerdown', e => {
+    if (pointer !== null || e.button !== 0 || !e.isPrimary || input.disabled || forced.matches) return;
+    e.preventDefault();
+    arc.dataset.pointer = '';
     input.focus({ preventScroll: true });
+    beforeDrag = current;
     pointer = e.pointerId;
     arc.setPointerCapture(pointer);
     move(e);
   });
-  listen(arc,'pointermove',move);
-  for (const type of ['pointerup','pointercancel','lostpointercapture']) listen(arc,type,release);
-  listen(input,'input',() => { if (pointer === null) draw(+input.value); });
-  draw(current);
+  listen(arc, 'pointermove', move);
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) listen(arc, type, release);
+  listen(input, 'input', () => {
+    if (input.valueAsNumber === current) return;
+    const unit = forced.matches && input.matches(':active') ? step() : 1;
+    draw(Math.round(input.valueAsNumber / unit) * unit);
+  });
+  listen(input, 'blur', () => { delete arc.dataset.pointer; });
+  listen(input, 'keydown', e => {
+    delete arc.dataset.pointer;
+    if (e.key !== 'PageUp' && e.key !== 'PageDown') return;
+    e.preventDefault();
+    commit(current + (e.key === 'PageUp' ? 60 : -60));
+  });
+  draw(input.valueAsNumber, false);
   return {
-    draw, release, get value() { return current; },
-    destroy() { release(); events.abort(); }
+    draw, commit, release, get value() { return current; }, get dragging() { return pointer !== null; },
+    destroy() { release(); events.abort(); delete arc.dataset.pointer; }
   };
 }
 /* @end */
 
-/* @part resting-transition */
+/* @part shell */
 function mountWake(root) {
-  const toggle = root.querySelector('button[role="switch"]');
+  const events = new AbortController();
+  const { signal } = events;
+  const field = root.querySelector('.wake-time input');
   const digits = root.querySelector('.roll-digits');
-  const input = root.querySelector('input[type=range]');
+  const period = root.querySelector('.wake-period');
+  const track = root.querySelector('.wake-arc');
+  const snap = mountSnap(root.querySelector('.wake-snap'));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let enabled = toggle.getAttribute('aria-checked') === 'true';
-  let last = +input.value, lift = 1, settling, idle, playback, pulse;
-  const arc = mountArc(root.querySelector('.wake-arc'), update);
+  const show = () => root.dataset.tempo === 'show';
+  let idle, playback;
+  digits.setAttribute('aria-hidden', 'true');
+
   function active() {
     clearTimeout(idle);
-    root.classList.toggle('is-active', enabled);
-    idle = setTimeout(() => root.classList.remove('is-active'), 850);
-  }
-  function update(minutes, animate = true) {
-    const formatted = wakeTime(minutes);
-    input.setAttribute('aria-valuetext', formatted);
-    rollDigits(digits, formatted.split(' ')[0], animate ? minutes-last : 0, root.dataset.tempo === 'show' ? 260 : 155);
-    last = minutes;
-    linkWakeValues(root, minutes, enabled);
-    active();
-  }
-  function setEnabled(next, animate = true) {
-    enabled = next;
-    arc.release();
-    input.disabled = !enabled;
-    toggle.setAttribute('aria-checked', String(enabled));
-    root.classList.toggle('is-resting', !enabled);
-    root.querySelectorAll('.wake-mode span').forEach((node,i) => node.setAttribute('aria-hidden', String(i === Number(enabled))));
-    update(last);
-    pulse?.cancel();
-    if (animate && !reduced.matches) {
-      pulse = toggle.animate([{ boxShadow: '0 0 0 0 #ffd1a488' }, { boxShadow: '0 0 0 2cqw #ffd1a400' }], { duration: 440 });
-    }
-    cancelAnimationFrame(settling);
-    const start = performance.now(), from = lift, target = enabled ? 1 : .45;
-    const duration = root.dataset.tempo === 'show' ? 490 : 240;
-    function settle(now) {
-      const t = animate && !reduced.matches ? Math.min(1,Math.max(0,now-start)/duration) : 1;
-      lift = from + (target-from)*t*t*(3-2*t);
-      arc.draw(last,lift);
-      if (t < 1) settling = requestAnimationFrame(settle);
-    }
-    settle(start);
-  }
-  function interrupt() {
-    cancelAnimationFrame(playback);
-    if (enabled && lift !== 1) {
-      cancelAnimationFrame(settling);
-      lift = 1;
-      arc.draw(last);
-    }
-  }
-  function toggleWake() {
-    cancelAnimationFrame(playback);
-    setEnabled(!enabled);
-    toggle.dispatchEvent(new Event('change', { bubbles: true }));
-  }
-  function reduce() {
-    if (reduced.matches) {
-      interrupt();
-      digits.querySelectorAll('i').forEach(i => i.remove());
-      digits.getAnimations({subtree:true}).forEach(a => a.cancel());
-      setEnabled(enabled,false);
-    }
-  }
-  root.addEventListener('pointerdown', interrupt, true);
-  root.addEventListener('keydown', interrupt, true);
-  toggle.addEventListener('click', toggleWake);
-  reduced.addEventListener('change', reduce);
-  setEnabled(enabled,false);
-  root.classList.remove('is-active');
-  // 原片只提供操作轨迹。所有演示值仍经过实际控件和设备联动逻辑。
-  function replay() {
-    interrupt();
-    arc.release();
-    arc.draw(435);
-    setEnabled(true,false);
     if (reduced.matches) return;
-    const sequence = [[0,435],[1000,435],[2850,375],[3260,375],[6150,420],
-      [7800,420],[9480,470],[9980,470],[11300,425],[11750,425],[12300,435],[13200,435],[15150,375]];
+    root.classList.add('is-active');
+    if (!arc.dragging) idle = setTimeout(() => root.classList.remove('is-active'), show() ? 1450 : 850);
+  }
+  function update(minutes, direction, phase, label) {
+    if (period.textContent !== label) {
+      root.dataset.phase = phase;
+      period.textContent = label;
+    }
+    const text = wakeTime(minutes);
+    if (field.value !== text) field.value = text;
+    rollDigits(digits, text, direction, show() ? 260 : 155);
+    linkWakeValues(root, minutes);
+    if (direction) active();
+  }
+  const arc = mountArc(track, update, snap.step);
+  track.addEventListener('pointerdown', () => {
+    if (!arc.dragging) return;
+    if (!field.validity.valid) field.value = wakeTime(arc.value);
+    active();
+  }, { signal });
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+    track.addEventListener(type, active, { signal });
+  }
+  root.addEventListener('click', e => {
+    const button = e.target.closest('button[data-by]');
+    if (button && !button.disabled) arc.commit(Number(button.dataset.target));
+  }, { signal });
+  field.addEventListener('focus', () => field.select(), { signal });
+  field.addEventListener('input', () => {
+    if (!field.validity.valid) return;
+    const [h,m] = field.value.split(':').map(Number);
+    arc.draw(h * 60 + m, false);
+    active();
+  }, { signal });
+  field.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    if (field.reportValidity()) track.querySelector('input').focus();
+  }, { signal });
+
+  function interrupt() {
+    if (!root.hasAttribute('data-playing')) return;
+    cancelAnimationFrame(playback);
+    root.removeAttribute('data-playing');
+    arc.draw(arc.value, false);
+  }
+  function stop() {
+    interrupt();
+    clearTimeout(idle);
+    root.classList.remove('is-active');
+    root.getAnimations({ subtree: true }).forEach(a => a.cancel());
+  }
+  for (const type of ['pointerdown','keydown','click','focusin']) {
+    root.addEventListener(type, interrupt, { capture: true, signal });
+  }
+  reduced.addEventListener('change', () => { if (reduced.matches) stop(); }, { signal });
+
+  // 回放只画图，不发用户输入事件。真实操作从当前读数接管。
+  function replay() {
+    stop();
+    arc.release();
+    arc.draw(140, false);
+    if (reduced.matches) return;
+    root.setAttribute('data-playing', '');
+    const stops = [[0,140],[500,140],[1900,435],[2350,435],[4100,810],[4650,810],
+      [6000,1100],[6600,1100],[7600,1215],[8250,1215],[10900,140]];
     const start = performance.now();
+    let segment = 0;
     function play(now) {
-      const time = Math.max(0,now-start);
-      const i = sequence.findIndex(([ms]) => ms>time);
-      const running = time < 6240 || time >= 7310;
-      if (running !== enabled) setEnabled(running);
-      if (i === -1) { arc.draw(375); return; }
-      const [t,a] = sequence[i-1], [end,b] = sequence[i];
-      if (running && a !== b) arc.draw(a+(b-a)*(time-t)/(end-t),lift);
+      const time = Math.max(0, now - start);
+      const index = stops.findIndex(([ms]) => ms > time);
+      if (index < 0) {
+        arc.draw(140);
+        root.removeAttribute('data-playing');
+        return;
+      }
+      const [a,from] = stops[index-1], [b,to] = stops[index];
+      if (from !== to) {
+        const raw = from + (to - from) * (time - a) / (b - a);
+        arc.draw(Math.round(raw / snap.step()) * snap.step(), true, raw / 1440);
+      } else if (index !== segment) arc.draw(to);
+      segment = index;
       playback = requestAnimationFrame(play);
     }
     playback = requestAnimationFrame(play);
   }
-  return {
-    replay,
-    destroy() {
-      interrupt(); clearTimeout(idle); cancelAnimationFrame(settling);
-      arc.destroy();
-      pulse?.cancel();
-      root.classList.remove('is-active');
-      digits.getAnimations({subtree:true}).forEach(a => a.cancel());
-      digits.querySelectorAll('i').forEach(i => i.remove());
-      root.removeEventListener('pointerdown', interrupt, true);
-      root.removeEventListener('keydown', interrupt, true);
-      toggle.removeEventListener('click', toggleWake);
-      reduced.removeEventListener('change', reduce);
-    }
-  };
+  return { replay, destroy() { events.abort(); arc.destroy(); snap.destroy(); stop(); } };
 }
 /* @end */
 
@@ -248,10 +314,11 @@ function mountDemo(root, params) {
   }
   setTempo(params.has('show'));
   const demo = mountWake(card);
-  controls.querySelector('[data-replay]').onclick = demo.replay;
+  const replay = controls.querySelector('[data-replay]');
+  replay.onclick = demo.replay;
   tempo.onclick = () => setTempo(card.dataset.tempo !== 'show');
   if (params.has('replay')) demo.replay();
-  return { ...demo, setTempo };
+  return { replay: demo.replay, setTempo, destroy() { replay.onclick = tempo.onclick = null; demo.destroy(); } };
 }
 
 {
